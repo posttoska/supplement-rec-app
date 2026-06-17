@@ -1,0 +1,488 @@
+begin;
+
+insert into product_brand (
+    brand_id,
+    brand_name,
+    parent_brand,
+    brand_score_0_100,
+    headquarters,
+    year_founded,
+    website,
+    phone,
+    email,
+    product_categories,
+    distribution_channels,
+    key_brands,
+    annual_revenue,
+    annual_revenue_year,
+    employees_estimate_min,
+    employees_estimate_max,
+    description,
+    rating_map_method,
+    rating_map_version,
+    collected_at
+) values (
+
+);
+
+insert into products (
+    product_id,
+    brand_id,
+    product_name,
+    product_url,
+    category_primary_flag,
+    category_sub_flag,
+    form_flag,
+    min_age_years,
+    max_age_years,
+    created_at,
+    updated_at
+) values (
+
+);
+
+insert into product_age_restriction_snippets (
+    product_id,
+    dataset_version,
+    age_restriction_flag,
+    age_restriction_text,
+    source_url
+) values (
+
+);
+
+insert into product_allergens (
+    product_id,
+    dataset_version,
+    allergen_name,
+    allergen_presence_flag,
+    allergen_snippet_text,
+    source_url
+) values (
+   
+);
+
+insert into product_availability (
+    product_id,
+    dataset_version,
+    availability_status,
+    source_url
+) values (
+    
+);
+
+insert into product_certification (
+    product_id,
+    dataset_version,
+    is_fda_certificate,
+    certification_name,
+    certification_snippet,
+    source_url
+) values
+(
+
+),
+
+insert into product_claims (
+    product_id,
+    dataset_version,
+    claim_flag,
+    claim_text,
+    source_url
+) values
+
+);
+
+insert into product_contraindications (
+    product_id,
+    dataset_version,
+    contraindication_flag,
+    contraindication_status_flag,
+    contraindication_text,
+    source_url
+) values (
+
+);
+
+insert into product_dietary_flags (
+    product_id,
+    dataset_version,
+    dietary_flag,
+    dietary_status_flag,
+    dietary_flag_text,
+    source_url
+) values
+
+);
+
+insert into product_evidences (
+    product_evidence_id,
+    product_id,
+    dataset_version,
+    evidence_best_level_flag,
+    evidence_count,
+    clinical_evidences_count,
+    cirtificate_evidences_count,
+    anecdotal_evidences_count,
+    evidence_method,
+    evidence_version,
+    collected_at
+) values (
+   
+);
+
+insert into product_evidences_dl (
+    product_evidence_id,
+    product_id,
+    evidence_score_0_100,
+    clinical_score_0_100,
+    cirtificate_score_0_100,
+    anecdotal_score_0_100,
+    clinical_score_unbounded,
+    cirtificate_score_unbounded,
+    anecdotal_score_unbounded,
+    clinical_score_avg,
+    cirtificate_score_avg,
+    anecdotal_score_avg,
+    clinical_evidence_w,
+    cirtificate_evidence_w,
+    anecdotal_evidence_w
+) values (
+   
+);
+
+insert into product_evidence_reasons (
+    product_id,
+    product_evidence_id,
+    evidence_reason_flag,
+    source_url,
+    text_snippet,
+    reason_score
+) values
+
+);
+
+insert into product_goals (
+    product_goal_id,
+    product_id,
+    dataset_version,
+    goal_flag,
+    is_primary_goal,
+    goal_confidence_0_100
+) values
+
+);
+
+insert into product_goals_dl (
+    product_goal_id,
+    product_id,
+    goal_confidence_0_100,
+    goal_confidence,
+    goal_confidence_unbounded,
+    goal_reason_number,
+    confidence_method,
+    confidence_method_version,
+    computed_at
+) values
+);
+
+insert into product_goal_reasons (
+    product_id,
+    product_goal_id,
+    goal_name,
+    reason_url,
+    reason_snippet,
+    reason_strength,
+    reason_score
+) values
+
+);
+
+insert into product_med_interactions (
+    product_id,
+    dataset_version,
+    med_interaction_flag,
+    med_interaction_text,
+    source_url
+) values
+
+);
+
+insert into product_population_restrictions (
+    product_id,
+    dataset_version,
+    population_flag,
+    population_status_flag,
+    population_restriction_text,
+    source_url
+) values
+
+);
+
+insert into product_pricing (
+    product_id,
+    dataset_version,
+    price_amount,
+    currency,
+    price_unit_flag,
+    price_per_serving,
+    collected_at,
+    source_url
+) values (
+   
+);
+
+insert into product_rating (
+    product_id,
+    dataset_version,
+    product_rating_0_100,
+    rating_n,
+    overall_rating_value,
+    rating_max,
+    rating_source,
+    rating_url,
+    rating_map_method,
+    rating_map_version,
+    collected_at
+) values (
+    
+);
+
+insert into product_rating_dl (
+    product_rating_id,
+    product_id,
+    product_rating_0_100,
+    rating_trust_w,
+    rating_trust_sensitivity,
+    rating_trust_w_unbounded,
+    rating_n,
+    rating_n_ref,
+    rating_base_0_100
+) values (
+   
+);
+
+insert into product_safety (
+    product_safety_id,
+    product_id,
+    dataset_version,
+    safety_count,
+    safety_method,
+    safety_version,
+    collected_at
+) values (
+   
+);
+
+insert into product_safety_dl (
+    product_safety_id,
+    product_id,
+    safety_score_0_100,
+    safety_score_linrew,
+    safety_score_linnorm,
+    safety_count
+) values (
+   
+);
+
+insert into product_safety_reasons (
+    product_id,
+    product_safety_id,
+    safety_reason_flag,
+    safety_status_flag,
+    source_url,
+    text_snippet,
+    reason_score
+) values
+
+);
+
+insert into product_safety_warnings (
+    product_id,
+    dataset_version,
+    safety_warning_flag,
+    safety_warning_status_flag,
+    safety_warning_text,
+    source_url
+) values
+
+);
+
+insert into product_serving (
+    serving_id,
+    product_id,
+    dataset_version,
+    servings_per_container,
+    serving_size_text,
+    suggested_use_text,
+    collected_at,
+    source_url
+) values (
+  
+);
+
+insert into product_sex_restrictions (
+    product_id,
+    dataset_version,
+    sex_restriction_flag,
+    sex_restriction_status_flag,
+    sex_restriction_text,
+    source_url
+) values (
+
+);
+
+insert into product_subscription (
+    subscription_id,
+    product_id,
+    dataset_version,
+    is_subscription_available,
+    subscription_price_amount,
+    subscription_price_currency,
+    source_url
+) values (
+   
+);
+
+insert into product_suggested_use (
+    suggested_use_id,
+    product_id,
+    dataset_version,
+    instruction_flag,
+    instruction_text,
+    source_url
+) values (
+   
+);
+
+insert into product_supplement_fact (
+    supplement_fact_id,
+    product_id,
+    dataset_version,
+    ingredient_name,
+    amount_value,
+    amount_unit,
+    daily_value_percent,
+    source_line_text,
+    source_url
+) values (
+   
+);
+
+insert into product_tradeoffs (
+    tradeoff_id,
+    product_id,
+    dataset_version,
+    tradeoff_snippet,
+    tradeoff_type_flag,
+    source_url
+) values
+
+);
+
+insert into product_trust (
+    product_trust_id,
+    product_id,
+    dataset_version,
+    trust_count,
+    trust_method,
+    trust_version,
+    collected_at
+) values (
+    
+);
+
+insert into product_trust_dl (
+    product_trust_id,
+    product_id,
+    trust_score_0_100,
+    stust_score_linrew,
+    trust_score_linnorm,
+    trust_count
+) values (
+   
+);
+
+insert into product_trust_reasons (
+    product_id,
+    product_trust_id,
+    trust_reason_flag,
+    trust_status_flag,
+    source_url,
+    text_snippet,
+    reason_score
+) values
+
+);
+
+insert into product_value_snippets (
+    product_id,
+    dataset_version,
+    value_flag,
+    value_status_flag,
+    value_snippet_text,
+    source_url
+) values
+
+);
+
+insert into product_values (
+    product_value_id,
+    product_id,
+    dataset_version,
+    product_rating_0_100,
+    value_n,
+    overall_value_value,
+    value_max,
+    value_source,
+    value_url,
+    value_map_method,
+    value_map_version,
+    collected_at
+) values (
+    
+);
+
+insert into product_values_dl (
+    product_value_id,
+    product_id,
+    product_value_0_100,
+    rating_trust_w,
+    rating_trust_sensitivity,
+    rating_trust_w_unbounded,
+    rating_n_ref,
+    rating_n,
+    rating_base_0_100
+) values (
+    
+);
+
+insert into product_warning (
+    product_id,
+    dataset_version,
+    warning_flag,
+    warning_status_flag,
+    warning_text,
+    source_url
+) values
+
+);
+
+insert into product_estimation_dl (
+    product_id,
+    dataset_version,
+    rating_score,
+    safety_score,
+    evidence_score,
+    clinical_score,
+    cirtificate_score,
+    anecdotal_score,
+    value_score,
+    trust_score,
+    estimate_version,
+    estimate_computed_at
+) values (
+   
+);
+
+commit;

@@ -1,0 +1,712 @@
+begin;
+
+insert into product_brand (
+    brand_id,
+    brand_name,
+    parent_brand,
+    brand_score_0_100,
+    headquarters,
+    year_founded,
+    website,
+    phone,
+    email,
+    product_categories,
+    distribution_channels,
+    key_brands,
+    annual_revenue,
+    annual_revenue_year,
+    employees_estimate_min,
+    employees_estimate_max,
+    description,
+    rating_map_method,
+    rating_map_version,
+    collected_at
+) values (
+    1,
+    'Nature Made',
+    'Pharmavite LLC',
+    null,
+    'West Hills, CA 91309-9903, USA',
+    null,
+    'https://www.naturemade.com',
+    '1-800-276-2878',
+    null,
+    'Vitamins and supplements: gummies, multivitamins, wellblends, minerals, bundles',
+    'Online (naturemade.com) and retail stores (site provides a Where To Buy store locator)',
+    'Nature Made, Equelle, MegaFood, Uqora',
+    null,
+    null,
+    null,
+    null,
+    '#1 Pharmacist Recommended Vitamin and Supplement Brand (*Based on a survey of pharmacists who recommend branded vitamins and supplements.) Owned by Pharmavite LLC. Label states: Distributed by Nature Made Nutritional Products, West Hills, CA 91309-9903, USA.',
+    null,
+    null,
+    now()
+);
+
+insert into products (
+    product_id,
+    brand_id,
+    product_name,
+    product_url,
+    category_primary_flag,
+    category_sub_flag,
+    form_flag,
+    min_age_years,
+    max_age_years,
+    created_at,
+    updated_at
+) values (
+    1,
+    1,
+    'Magnesium 250 mg Tablets',
+    'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607',
+    'minerals',
+    'magnesium',
+    'tablets',
+    18,
+    null,
+    now(),
+    now()
+);
+
+insert into product_age_restriction_snippets (
+    product_id,
+    dataset_version,
+    age_restriction_flag,
+    age_restriction_text,
+    source_url
+) values (
+    1,
+    1,
+    'age_restriction_embedded_in_directions',
+    'Adults, take 1 tablet daily with water and a meal.',
+    'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'
+);
+
+insert into product_allergens (
+    product_id,
+    dataset_version,
+    allergen_name,
+    allergen_presence_flag,
+    allergen_snippet_text,
+    source_url
+) values (
+    1,
+    1,
+    'gluten',
+    'absent',
+    'Gluten Free (printed on back label and on ''Quality you can trust'' graphic image)',
+    'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'
+);
+
+insert into product_availability (
+    product_id,
+    dataset_version,
+    availability_status,
+    source_url
+) values (
+    1,
+    1,
+    'in_stock',
+    'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'
+);
+
+insert into product_certification (
+    product_id,
+    dataset_version,
+    is_fda_certificate,
+    certification_name,
+    certification_snippet,
+    source_url
+) values
+(1, 1, false, 'purity_guaranteed', 'Tableted and quality tested in the USA. Made to our guaranteed purity and potency standards. (back label image)', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_claims (
+    product_id,
+    dataset_version,
+    claim_flag,
+    claim_text,
+    source_url
+) values
+(1, 1, 'nutrient_amount_per_serving', 'Help meet your daily nutrient needs with 250 mg of Magnesium per tablet.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'muscle_relaxation', 'Supports muscle relaxation, heart, nerve and bone health. This vital mineral helps relieve tension in the body.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'heart_health', 'It supports essential nerve, muscle and heart function.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'nerve_support', 'Magnesium is a multifaceted mineral with many roles in the body. It supports essential nerve, muscle and heart function.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'bone_health', 'Magnesium assists in more than 300 metabolic reactions, helping support bone health as well as nerve and muscle function.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'energy_metabolism', 'Helps convert food into cellular energy, and helps relax the body.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'muscle_support', 'Supports muscle relaxation, heart, nerve and bone health. 1 daily tablet.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'gluten_free', 'No synthetic dyes, no artificial flavors, gluten free.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'additive_free', 'No Synthetic Dyes - Color Derived from Natural Sources; No Artificial Flavors (back label and ''Quality you can trust'' graphic)', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'lab_tested_quality', 'Tableted and quality tested in the USA. Made to our guaranteed purity and potency standards. (back label)', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'quantity_claim', '100 tablets, 100 day supply (dosage graphic image); 100 TABLETS (front label)', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'other', '#1 Pharmacist Recommended Vitamin and Supplement Brand* (*Based on a survey of pharmacists who recommend branded vitamins and supplements.)', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'other', 'SOURCED FROM HIGH QUALITY INGREDIENTS. CAN BE FOUND IN GREENS, NUTS, AND GRAINS.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'general_wellness', 'Magnesium is an essential mineral that assists in more than 300 metabolic reactions in the body, however, over half of U.S. adults (54%) don''t consume enough Magnesium in their daily diet [1].', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_contraindications (
+    product_id,
+    dataset_version,
+    contraindication_flag,
+    contraindication_status_flag,
+    contraindication_text,
+    source_url
+) values
+(1, 1, 'kidney_disorder', 'restricted', 'CAUTION: If you have kidney disease or are taking any medication, consult your physician before use.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'medical_condition', 'restricted', 'Use Caution: If you have kidney disease or are taking any medication, consult your physician before use. Current research indicates that this supplement should be used with caution when taking certain prescription drugs including antibiotics and osteoporosis medications (bisphosphonates).', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'medical_condition', 'partially_allowed_restricted', 'Some people need magnesium supplements due to certain medications or health conditions. Talk to your healthcare professional to determine if a magnesium supplement fits into your supplement regimen.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_dietary_flags (
+    product_id,
+    dataset_version,
+    dietary_flag,
+    dietary_status_flag,
+    dietary_flag_text,
+    source_url
+) values
+(1, 1, 'gluten_free', 'allowed', 'Gluten Free', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_evidences (
+    product_evidence_id,
+    product_id,
+    dataset_version,
+    evidence_best_level_flag,
+    evidence_count,
+    clinical_evidences_count,
+    cirtificate_evidences_count,
+    anecdotal_evidences_count,
+    evidence_method,
+    evidence_version,
+    collected_at
+) values (
+    1,
+    1,
+    1,
+    'clinical',
+    7,
+    2,
+    0,
+    5,
+    'page_text_extraction',
+    '1',
+    now()
+);
+
+insert into product_evidences_dl (
+    product_evidence_id,
+    product_id,
+    evidence_score_0_100,
+    clinical_score_0_100,
+    cirtificate_score_0_100,
+    anecdotal_score_0_100,
+    clinical_score_unbounded,
+    cirtificate_score_unbounded,
+    anecdotal_score_unbounded,
+    clinical_score_avg,
+    cirtificate_score_avg,
+    anecdotal_score_avg,
+    clinical_evidence_w,
+    cirtificate_evidence_w,
+    anecdotal_evidence_w
+) values (
+    1,
+    1,
+    30,
+    40,
+    22,
+    30,
+    0.8588182584953923,
+    0.4580364045308759,
+    0.6399037622114343,
+    1.2,
+    0.8,
+    0.8857142857142858,
+    1.5,
+    1.2,
+    0.8
+);
+
+insert into product_evidence_reasons (
+    product_id,
+    product_evidence_id,
+    evidence_reason_flag,
+    source_url,
+    text_snippet,
+    reason_score
+) values
+(1, 1, 'clinical', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '1. Reider CA, Chung RY, Devarshi PP, Grant RW, Hazels Mitmesser S. Inadequacy of Immune Health Nutrients: Intakes in US Adults, the 2005-2016 NHANES. Nutrients. 2020;12(6):1735. Published 2020 Jun 10.', 1.2),
+(1, 1, 'clinical', 'https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/', '2. National Institutes of Health. Magnesium. June 2, 2022. Accessed on June 3, 2022: https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/.', 1.2),
+(1, 1, 'certificate', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '#1 Pharmacist Recommended Vitamin & Supplement Brand* (*Based on a survey of pharmacists who recommend branded vitamins and supplements.) - badge shown on front label and brand graphic image', 0.8),
+(1, 1, 'certificate', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Tableted and quality tested in the USA. Made to our guaranteed purity and potency standards. - printed on back label image', 0.8),
+(1, 1, 'anecdotal_review', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '45 customer reviews with an average rating of 4.5 out of 5 stars (36 five-star, 4 four-star, 1 three-star, 1 two-star, 3 one-star). 7 out of 11 (64%) reviewers recommend this product.', 0.8),
+(1, 1, 'anecdotal_review', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '"Nature Made is the only brand I trust to have consistent quality." - Verified Purchaser, 5-Star Review (review quote shown as gallery image with five-star graphic)', 0.8),
+(1, 1, 'anecdotal_review', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '[5/5 stars, reviewer Daniel, Albany GA, 7 days ago] Excellent Vitamin! - I am 74, and have been taking Nature Made products for years. I go to my doctor for routing blood tests every three months. She tells me she wishes she had my heart and system. I attribute a lot of this to the Nature Made products I take daily, and have been taking daily for years. It''s Nature Made for me!', 1.2),
+(1, 1, 'anecdotal_review', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '[5/5 stars, reviewer GFFillhart, Virginia, 7 days ago] Good, reliable product. - Excellent product. I''ve been taking this and other Nature Made supplements for years to offset my difficulty retaining minerals. This is one of the few with no soy, which my body can''t tolerate.', 1.2),
+(1, 1, 'anecdotal_review', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '[5/5 stars, reviewer Huat, a month ago] Since I bought this product I feel less pain in my feet, it helps too for legs circulation.', 1.2),
+(1, 1, 'anecdotal_review', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '[5/5 stars, reviewer Yogi, Bridgewater NJ, 8 months ago] Kind of Magnesium. - You do not mention what kind of Magnesium it is. Glycinate or taurinate', 0.8),
+(1, 1, 'anecdotal_review', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '[1/5 stars, reviewer Micheal, Washington state, 2 years ago] Terrible - The very strong smell of ammonia prompted me to throw them out. Others became sick due to high ammonia in tablet.', 0.2);
+
+insert into product_goals (
+    product_goal_id,
+    product_id,
+    dataset_version,
+    goal_flag,
+    is_primary_goal,
+    goal_confidence_0_100
+) values
+(1, 1, 1, 'general_wellness', true, 90),
+(2, 1, 1, 'energy', false, 70),
+(3, 1, 1, 'sleep', false, 30),
+(4, 1, 1, 'other', false, 80);
+
+insert into product_goals_dl (
+    product_goal_id,
+    product_id,
+    goal_confidence_0_100,
+    goal_confidence,
+    goal_confidence_unbounded,
+    goal_reason_number,
+    confidence_method,
+    confidence_method_version,
+    computed_at
+) values
+(1, 1, 41, 0.42, 1.66, 1, 'log + sigm', 'v1', now()),
+(2, 1, 41, 0.42, 1.66, 1, 'log + sigm', 'v1', now()),
+(3, 1, 41, 0.42, 1.66, 1, 'log + sigm', 'v1', now()),
+(4, 1, 41, 0.42, 1.66, 1, 'log + sigm', 'v1', now());
+
+insert into product_goal_reasons (
+    product_id,
+    product_goal_id,
+    goal_name,
+    reason_url,
+    reason_snippet,
+    reason_strength,
+    reason_score
+) values
+(1, 1, 'general_wellness', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Help meet your daily nutrient needs with 250 mg of Magnesium per tablet. Magnesium is an essential mineral that assists in more than 300 metabolic reactions in the body, however, over half of U.S. adults (54%) don''t consume enough Magnesium in their daily diet.', 'solid', 0.5),
+(1, 1, 'general_wellness', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Front label: Supports muscle relaxation†; Supports nerve, heart & bone health†. Marketing graphic: Supports muscle relaxation, nerve, bone and heart health†.', 'solid', 0.5),
+(1, 2, 'energy', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Helps convert food into cellular energy. Key benefit badge: ENERGY.', 'solid', 0.5),
+(1, 3, 'sleep', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'This vital mineral helps relieve tension in the body. Supports muscle relaxation and helps relax the body.', 'weak', 0.2),
+(1, 4, 'other', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Supports muscle relaxation, heart, nerve and bone health. Key benefit badges: BONE, HEART.', 'solid', 0.5),
+(1, 4, 'other', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Marketing graphic image: Magnesium helps relax the body† (relaxation / tension relief goal shown as graphic text).', 'weak', 0.2);
+
+insert into product_med_interactions (
+    product_id,
+    dataset_version,
+    med_interaction_flag,
+    med_interaction_text,
+    source_url
+) values
+(1, 1, 'other', 'Given that no two people are alike, if you are taking any medications you should be aware that potential drug-nutrient interactions may occur and are encouraged to consult a healthcare professional before using this product.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'other', 'Current research indicates that this supplement should be used with caution when taking certain prescription drugs including antibiotics and osteoporosis medications (bisphosphonates).', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'other', 'CAUTION: If you have kidney disease or are taking any medication, consult your physician before use. (back label image - applies to any medication)', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_population_restrictions (
+    product_id,
+    dataset_version,
+    population_flag,
+    population_status_flag,
+    population_restriction_text,
+    source_url
+) values
+(1, 1, 'adults_only', 'allowed', 'Adults, take 1 tablet daily with water and a meal.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'medical_condition', 'partially_allowed_restricted', 'If you have kidney disease or are taking any medication, consult your physician before use.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_pricing (
+    product_id,
+    dataset_version,
+    price_amount,
+    currency,
+    price_unit_flag,
+    price_per_serving,
+    collected_at,
+    source_url
+) values (
+    1,
+    1,
+    6.19,
+    'USD',
+    'per_bottle_100_count',
+    null,
+    now(),
+    'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'
+);
+
+insert into product_rating (
+    product_id,
+    dataset_version,
+    product_rating_0_100,
+    rating_n,
+    overall_rating_value,
+    rating_max,
+    rating_source,
+    rating_url,
+    rating_map_method,
+    rating_map_version,
+    collected_at
+) values (
+    1,
+    1,
+    null,
+    45,
+    4.5,
+    5,
+    'Bazaarvoice',
+    'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607',
+    null,
+    null,
+    now()
+);
+
+insert into product_rating_dl (
+    product_rating_id,
+    product_id,
+    product_rating_0_100,
+    rating_trust_w,
+    rating_trust_sensitivity,
+    rating_trust_w_unbounded,
+    rating_n,
+    rating_n_ref,
+    rating_base_0_100
+) values (
+    1,
+    1,
+    76,
+    0.8547871846569036,
+    3,
+    3.772652172685585,
+    45,
+    20,
+    90
+);
+
+insert into product_safety (
+    product_safety_id,
+    product_id,
+    dataset_version,
+    safety_count,
+    safety_method,
+    safety_version,
+    collected_at
+) values (
+    1,
+    1,
+    1,
+    9,
+    'page_text_and_label_image_extraction',
+    '1',
+    now()
+);
+
+insert into product_safety_dl (
+    product_safety_id,
+    product_id,
+    safety_score_0_100,
+    safety_score_linrew,
+    safety_score_linnorm,
+    safety_count
+) values (
+    1,
+    1,
+    25,
+    0.94967949652191,
+    0.8800000000000001,
+    10
+);
+
+insert into product_safety_reasons (
+    product_id,
+    product_safety_id,
+    safety_reason_flag,
+    safety_status_flag,
+    source_url,
+    text_snippet,
+    reason_score
+) values
+(1, 1, 'usage_instruction', 'allowed', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'SUGGESTED USE: Adults, take 1 tablet daily with water and a meal.', 1.2),
+(1, 1, 'keep_out_of_reach_of_children', 'restricted', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Store tightly closed, in a cool, dry place, out of reach of children.', 1.2),
+(1, 1, 'storage_instruction', 'other', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Store tightly closed, in a cool, dry place, out of reach of children.', 1.2),
+(1, 1, 'other', 'other', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Do not use if seal under cap is broken or missing.', 1.2),
+(1, 1, 'medical_condition_warning', 'restricted', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'CAUTION: If you have kidney disease or are taking any medication, consult your physician before use.', 0.2),
+(1, 1, 'medication_warning', 'restricted', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'If you have kidney disease or are taking any medication, consult your physician before use.', 0.8),
+(1, 1, 'medication_warning', 'restricted', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Current research indicates that this supplement should be used with caution when taking certain prescription drugs including antibiotics and osteoporosis medications (bisphosphonates).', 0.2),
+(1, 1, 'consult_physician', 'restricted', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Given that no two people are alike, if you are taking any medications you should be aware that potential drug-nutrient interactions may occur and are encouraged to consult a healthcare professional before using this product.', 0.8),
+(1, 1, 'other', 'other', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.', 1.2),
+(1, 1, 'adults_only', 'allowed', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Adults, take 1 tablet daily with water and a meal. (Directions address adults.)', 0.8);
+
+insert into product_safety_warnings (
+    product_id,
+    dataset_version,
+    safety_warning_flag,
+    safety_warning_status_flag,
+    safety_warning_text,
+    source_url
+) values
+(1, 1, 'usage_instruction', 'allowed', 'SUGGESTED USE: Adults, take 1 tablet daily with water and a meal.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'keep_out_of_reach_of_children', 'restricted', 'Store tightly closed, in a cool, dry place, out of reach of children.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'storage_cool_dry_place', 'other', 'Store tightly closed, in a cool, dry place, out of reach of children.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'keep_tightly_closed', 'other', 'Store tightly closed, in a cool, dry place, out of reach of children.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'seal_broken_warning', 'restricted', 'Do not use if seal under cap is broken or missing.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'kidney_disease_warning', 'restricted', 'CAUTION: If you have kidney disease or are taking any medication, consult your physician before use.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'medication_consult', 'restricted', 'If you have kidney disease or are taking any medication, consult your physician before use.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'drug_nutrient_interaction_warning', 'restricted', 'Given that no two people are alike, if you are taking any medications you should be aware that potential drug-nutrient interactions may occur and are encouraged to consult a healthcare professional before using this product.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'prescription_drug_caution', 'restricted', 'Current research indicates that this supplement should be used with caution when taking certain prescription drugs including antibiotics and osteoporosis medications (bisphosphonates).', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'fda_disclaimer', 'other', 'These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'adults_only', 'allowed', 'Adults, take 1 tablet daily with water and a meal.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'disease_claim_disclaimer', 'other', 'This product is not intended to diagnose, treat, cure, or prevent any disease.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_serving (
+    serving_id,
+    product_id,
+    dataset_version,
+    servings_per_container,
+    serving_size_text,
+    suggested_use_text,
+    collected_at,
+    source_url
+) values (
+    default,
+    1,
+    1,
+    100,
+    '1_tablet',
+    'Adults, take 1 tablet daily with water and a meal.',
+    now(),
+    'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'
+);
+
+insert into product_subscription (
+    subscription_id,
+    product_id,
+    dataset_version,
+    is_subscription_available,
+    subscription_price_amount,
+    subscription_price_currency,
+    source_url
+) values (
+    default,
+    1,
+    1,
+    true,
+    21.40,
+    'USD',
+    'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'
+);
+
+insert into product_suggested_use (
+    suggested_use_id,
+    product_id,
+    dataset_version,
+    instruction_flag,
+    instruction_text,
+    source_url
+) values
+(default, 1, 1, 'once_daily', 'Adults, take 1 tablet daily with water and a meal.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(default, 1, 1, 'take_with_water', 'Adults, take 1 tablet daily with water and a meal.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(default, 1, 1, 'take_with_meal', 'Adults, take 1 tablet daily with water and a meal.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(default, 1, 1, 'tablet_dose', 'Adults, take 1 tablet daily with water and a meal. Dosage graphic: How many do I take? Adults, take 1 tablet daily. 100 tablets, 100 day supply.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_supplement_fact (
+    supplement_fact_id,
+    product_id,
+    dataset_version,
+    ingredient_name,
+    amount_value,
+    amount_unit,
+    daily_value_percent,
+    source_line_text,
+    source_url
+) values
+(default, 1, 1, 'magnesium', 250, 'mg', 60.0, 'Magnesium 250 mg (as Magnesium Oxide) 60% Daily Value - Supplement Facts panel, Serving Size 1 Tablet', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(default, 1, 1, 'other', null, null, null, 'OTHER INGREDIENTS: Cellulose Gel, Croscarmellose Sodium, Stearic Acid, Less than 2% of Hypromellose, Magnesium Stearate, Silicon Dioxide, Color Added, Polyethylene Glycol, Triethyl Citrate, Polysorbate 80. (back label image)', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_tradeoffs (
+    tradeoff_id,
+    product_id,
+    dataset_version,
+    tradeoff_snippet,
+    tradeoff_type_flag,
+    source_url
+) values
+(default, 1, 1, 'Customer review: ''You do not mention what kind of Magnesium it is. Glycinate or taurinate''. Brand response: ''This product contains Magnesium Oxide. If you''re looking for a specific form like glycinate or taurinate, we''d be happy to help you find the right option.''', 'formula', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(default, 1, 1, 'Some products require a two-pack when purchased via Subscribe & Save to meet our minimum pricing threshold for free shipping and discount eligibility.', 'price', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(default, 1, 1, 'Other ingredients listed on back label include ''Color Added'', Polyethylene Glycol, Triethyl Citrate and Polysorbate 80.', 'formula', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_trust (
+    product_trust_id,
+    product_id,
+    dataset_version,
+    trust_count,
+    trust_method,
+    trust_version,
+    collected_at
+) values (
+    1,
+    1,
+    1,
+    15,
+    'page_text_and_image_trust_signal_extraction',
+    'v1',
+    now()
+);
+
+insert into product_trust_dl (
+    product_trust_id,
+    product_id,
+    trust_score_0_100,
+    stust_score_linrew,
+    trust_score_linnorm,
+    trust_count
+) values (
+    1,
+    1,
+    29,
+    1.1283120008407312,
+    0.8823529411764706,
+    17
+);
+
+insert into product_trust_reasons (
+    product_id,
+    product_trust_id,
+    trust_reason_flag,
+    trust_status_flag,
+    source_url,
+    text_snippet,
+    reason_score
+) values
+(1, 1, 'review_volume_high', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '4.5 out of 5 stars. Read 45 reviews for Magnesium 250 mg Tablets.', 0.8),
+(1, 1, 'verified_buyer_signal', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Authentic Reviews - The trustmark icon that reveals a popup describing BV (Bazaarvoice) authenticity, displayed at the top of the Reviews section.', 1.2),
+(1, 1, 'verified_buyer_signal', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Adding a review will require a valid email for verification', 0.8),
+(1, 1, 'rating_distribution_signal', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Rating Snapshot: 36 reviews with 5 stars, 4 reviews with 4 stars, 1 review with 3 stars, 1 review with 2 stars, 3 reviews with 1 star - distribution heavily skewed toward 5 stars (36 of 45).', 0.8),
+(1, 1, 'rating_distribution_signal', 'other', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '7 out of 11 (64%) reviewers recommend this product', 0.2),
+(1, 1, 'recent_review_activity', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Multiple recent review timestamps in the Reviews section: ''Excellent Vitamin! - 7 days ago'', ''Good, reliable product. - 7 days ago'', and another review ''a month ago''.', 0.8),
+(1, 1, 'repeat_purchase_signal', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Reviews carry an ''I use this product: Daily'' tag (shown on multiple reviews), and the review filter bar includes a dedicated ''I use this product'' filter.', 1.2),
+(1, 1, 'long_term_use_signal', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Reviewer Daniel: ''I am 74, and have been taking Nature Made products for years... I attribute a lot of this to the Nature Made products I take daily, and have been taking daily for years.''', 1.2),
+(1, 1, 'brand_loyalty_signal', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Reviewer GFFillhart: ''I''ve been taking this and other Nature Made supplements for years to offset my difficulty retaining minerals.'' Reviewer Daniel: ''It''s Nature Made for me!''', 1.2),
+(1, 1, 'doctor_recommendation', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '''#1 Pharmacist Recommended Vitamin and Supplement Brand*'' - stated in the Benefits bullet list, printed on the bottle front label (''#1 PHARMACIST RECOMMENDED''), and shown as a footer badge. ''*Based on a survey of pharmacists who recommend branded vitamins and supplements.''', 1.2),
+(1, 1, 'purchase_intent_signal', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Subscribe & Save program promoted in the FAQ: ''Why do I want Subscribe & Save? It''s Easy & Flexible. Set it and forget it. You can change, pause, and cancel anytime. Membership Exclusive: Get 10% discount on every order plus free shipping.''', 0.8),
+(1, 1, 'detailed_review_signal', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Long, substantive reviews present with reviewer metadata (location, gender, age band) and sub-ratings for Effectiveness and Value, e.g. Daniel''s multi-sentence review describing years of daily use and doctor checkups.', 0.8),
+(1, 1, 'consistency_across_reviews', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Recurring theme of long-term daily use and reliability across multiple reviews: ''Excellent Vitamin!'', ''Good, reliable product.'', both tagged ''I use this product: Daily''.', 0.8),
+(1, 1, 'other', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Brand responsiveness: ''Response from Pharmavite'' posted under a customer review - ''Thanks for your feedback! This product contains Magnesium Oxide. If you''re looking for a specific form like glycinate or taurinate, we''d be happy to help you find the right option, just contact our support team.''', 0.8),
+(1, 1, 'other', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Brand accountability statement printed on the product back label (product image 2): ''Tableted and quality tested in the USA. Made to our guaranteed purity and potency standards.''', 0.8),
+(1, 1, 'verified_buyer_signal', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', 'Review quote image attributed to "Verified Purchaser, 5-Star Review" with five-star graphic', 0.8),
+(1, 1, 'brand_loyalty_signal', 'positive', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607', '"Nature Made is the only brand I trust to have consistent quality." (review quote gallery image)', 0.8);
+
+insert into product_value_snippets (
+    product_id,
+    dataset_version,
+    value_flag,
+    value_status_flag,
+    value_snippet_text,
+    source_url
+) values
+(1, 1, 'one_time_price', 'other', 'One-time purchase $6.19 (Count: 100).', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'unit_count_price', 'other', 'One-time purchase $11.89 (Count: 200).', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'subscription_discount', 'positive', 'Subscribe to 2-pack & save 10% + Free Shipping**. $21.40/SHIPMENT. Get 10% discount on every order plus free shipping**.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'free_shipping', 'positive', '**When you purchase one or more products on subscription, you will automatically get free shipping on this and all future deliveries. Offer excludes tax and is subject to change. Orders outside of the contiguous US, including Alaska & Hawaii will be charged $8 for shipping.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'bulk_value', 'positive', 'Why Two-Packs? Better Value: Unlock full savings and free shipping benefits. Smart Stocking: Stay consistent with your wellness routine.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'value_rating', 'positive', 'Average Customer Ratings - Value: 3.8 out of 5.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'subscription_convenience', 'positive', 'It''s Easy & Flexible. Set it and forget it. You can change, pause, and cancel anytime.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'dosage_value_positive', 'positive', '100 tablets, 100 day supply - Adults, take 1 tablet daily (dosage graphic image)', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_values (
+    product_value_id,
+    product_id,
+    dataset_version,
+    product_rating_0_100,
+    value_n,
+    overall_value_value,
+    value_max,
+    value_source,
+    value_url,
+    value_map_method,
+    value_map_version,
+    collected_at
+) values (
+    1,
+    1,
+    1,
+    null,
+    45,
+    3.8,
+    5,
+    'Bazaarvoice',
+    'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607',
+    null,
+    null,
+    now()
+);
+
+insert into product_values_dl (
+    product_value_id,
+    product_id,
+    product_value_0_100,
+    rating_trust_w,
+    rating_trust_sensitivity,
+    rating_trust_w_unbounded,
+    rating_n_ref,
+    rating_n,
+    rating_base_0_100
+) values (
+    1,
+    1,
+    64,
+    0.8547871846569036,
+    3,
+    3.772652172685585,
+    20,
+    45,
+    76
+);
+
+insert into product_warning (
+    product_id,
+    dataset_version,
+    warning_flag,
+    warning_status_flag,
+    warning_text,
+    source_url
+) values
+(1, 1, 'usage_instruction', 'allowed', 'SUGGESTED USE: Adults, take 1 tablet daily with water and a meal.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'keep_out_of_reach_of_children', 'restricted', 'Store tightly closed, in a cool, dry place, out of reach of children.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'storage_cool_dry_place', 'other', 'Store tightly closed, in a cool, dry place, out of reach of children.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'keep_tightly_closed', 'other', 'Store tightly closed, in a cool, dry place, out of reach of children.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'seal_broken_warning', 'restricted', 'Do not use if seal under cap is broken or missing.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'kidney_disease_warning', 'restricted', 'CAUTION: If you have kidney disease or are taking any medication, consult your physician before use.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'medication_consult', 'restricted', 'If you have kidney disease or are taking any medication, consult your physician before use.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'drug_nutrient_interaction_warning', 'restricted', 'Given that no two people are alike, if you are taking any medications you should be aware that potential drug-nutrient interactions may occur and are encouraged to consult a healthcare professional before using this product.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'prescription_drug_caution', 'restricted', 'Current research indicates that this supplement should be used with caution when taking certain prescription drugs including antibiotics and osteoporosis medications (bisphosphonates).', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'fda_disclaimer', 'other', 'These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607'),
+(1, 1, 'disease_claim_disclaimer', 'other', 'This product is not intended to diagnose, treat, cure, or prevent any disease.', 'https://www.naturemade.com/products/magnesium-250-mg-tablets?variant=17776033857607');
+
+insert into product_estimation_dl (
+    product_id,
+    dataset_version,
+    rating_score,
+    safety_score,
+    evidence_score,
+    clinical_score,
+    cirtificate_score,
+    anecdotal_score,
+    value_score,
+    trust_score,
+    estimate_version,
+    estimate_computed_at
+) values (
+    1,
+    1,
+    76,
+    25,
+    30,
+    40,
+    22,
+    30,
+    64,
+    29,
+    'v1',
+    now()
+);
+
+commit;

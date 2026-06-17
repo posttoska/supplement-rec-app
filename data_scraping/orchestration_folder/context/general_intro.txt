@@ -1,0 +1,225 @@
+I need to build agentic workflow. The task of these agents must be data scraping of the page of the specific product.
+
+                APP REVIEW & TECHNICAL DESCRIPTION
+
+                =========================================================
+                WHAT IT IS
+                Supplement recommendation web app. Users complete a 3-step questionnaire
+                (goals → safety profile → preferences), unsafe products are hard-filtered,
+                the rest are ranked by a weighted composite formula, and the top 10 are
+                returned with plain-language explanation cards.
+
+                =========================================================
+                STACK
+                Frontend   React + TypeScript (Vite) — not yet implemented
+                Backend    Python scripts, no framework
+                Database   Supabase (PostgreSQL), two-layer schema
+                AI Layer   Claude API, 13 specialized ingestion agents
+
+                =========================================================
+                PIPELINE
+                QS1 → QS2 (Phase 1 filter) → QS3 (Phase 2 filter) → rank → explain → cards
+
+                Phase 1 exclusion codes: AGE_TOO_YOUNG/OLD, LIFE_STAGE_*, MED_*, SEX_*
+                Phase 2 exclusion codes: FORMAT_MISMATCH, DIET_VEGAN/VEGETARIAN/GLUTEN_FREE/DAIRY_FREE
+
+                =========================================================
+                RANKING  (step2.py)
+                base  = 0.40·goal_fit + w_evidence·evidence + w_value·value + w_brand·brand
+                final = base × (0.70 + 0.30·trust/100)   ← clamped [0, 1]
+
+                goal_fit: +1.0 primary match, +0.3 per secondary (cap 1.0)
+                w_* split: remaining 0.60 weight divided proportionally by QS3 sliders
+                Trust floor 0.70 keeps low-trust products visible rather than blacklisting.
+
+                =========================================================
+                SCORING DIMENSIONS  (scoring.py) — all return int 0-100
+                rating / value   sigmoid(log10(votes)) -- dampens thin-vote scores
+                evidence         clinical(1.5x) + certificate(1.2x) + anecdotal(0.8x);
+                                each: tanh_sigmoid(weight * avg * log10(1+count)) * 100
+                safety / trust   sigmoid(mean(reason_scores) * log10(count+2) - 2) * 100
+                All pre-computed offline and stored in *_dl derived tables.
+
+                =========================================================
+                DATABASE
+                Raw:     product, product_rating, product_evidence_*, product_safety_*,
+                        product_trust_*, product_goals
+                Derived: *_dl tables with pre-computed scores for fast ranking queries
+                Pattern: population_flag + status_flag (never NULL) avoids silent pass-throughs
+
+                =========================================================
+                DATA INGESTION  (13 Claude agents)
+                URL -> Text Reader -> Picture Analyzer -> Evidence x3 -> Rating -> Value ->
+                Safety -> Trust -> JSON Compiler -> Scoring Agent -> SQL Compiler -> Supabase
+
+                =========================================================
+                STRENGTHS
+                + Clean layer separation: filter -> rank -> explain
+                + Log+sigmoid scoring prevents outlier gaming
+                + Trust soft floor is the right design choice
+                + Two-layer DB keeps query-time ranking fast
+                + Agent output constraints reduce hallucinated data
+
+                GAPS
+                - No HTTP/API layer (FastAPI would fit naturally)
+                - Frontend not yet started
+                - No test suite -- population_flag errors could silently pass unsafe products
+                - Evidence sub-score averaging may underweight high-volume anecdotal vs.
+                    low-volume clinical (volume bias not fully offset by the weight multipliers)
+
+
+
+Idea: 
+    I need to separete the task for each agent. 
+    Note: me - means the creator of the project (human being, not AI agent).
+
+    1. Orchestrator Claude Agent (Orchestration Layer):
+        This one needs to wait for product page link from me, then it must run all worker Claude agents,
+        the purpose of the rest Claude agents will be provided bellow, after the other agents did their work,
+        they need to provide JSON file that combines from smaller sub-JSON files basically.
+        Then the Orchestrator make specified SQL query for Supabase Data Base insertion, provide for me in
+        special folder/file and finish its work. When I need to repeat the task I just send new link,
+        with new product and workflow repeats for new product.
+        The input of this agent is link from me and possibly some quick prompt also from me.
+        The output of this agent is final SQL insertion script for me taken from SQL Query Compilier Claude Agent.
+
+    2. Text Reader Claude Agent (Product Page Layer):
+        Disclaimer: 
+            I need to create AI agent that will read all text on the page, but there is some special elements like slider UI elements for example. 
+            (It also includes hidden UI elements such as sliders, expandable review blocks, tabs, pagination, or dynamically loaded comment widgets)
+            So we supposedly need to get HTML/JS stuff.
+        This agent gets the link from Orchestrator Claude Agent from Control Layer and retrieve all product information from just text and nothing else,
+        information must be copied in the scope of specified JSON required format (so this layer agents fill up JSON files using instruction sample).
+        The input of this agent is link from Orchestrator Claude Agent.
+        The output of this agent is JSON files inside one big JSON file with product info.
+
+    3. Picture Analyzer Claude Agent (Product Page Layer):
+         Disclaimer: 
+            There is some special elements like slider ribbon UI element, where multiple product pictures could be selected.
+            (It also includes hidden UI elements such as sliders, expandable review blocks, tabs, pagination, or dynamically loaded comment widgets)
+            So we need to get them too along with simple images, posted right on the page between text snippets in description.
+        This agent gets the link from Orchestrator Claude Agent from Control Layer and retrieve all product information from just images and nothing else.
+        information must be copied in the scope of specified JSON required format (so this layer agents fill up JSON files using instruction sample).
+        The input of this agent is link from Orchestrator Claude Agent.
+        The output of this agent is JSON files inside one big JSON file with product info.
+
+    4. Clinical Evidence Analyzer Claude Agent (Product Page Layer):
+        Important Note:
+            Up to this step agent don't compute _dl layer JSONs, so we leave it empty up to now. This will be computed by special script later. We just collect primary info for it.
+        This agent gets the link from Orchestrator Claude Agent from Control Layer and trying to get all information provided on the page about product clinical evidence,
+        it could be some scintific research or clinical trials, so agent even can go throught the links to get info,
+        the main condition is that there need to be some "on that specific product page" source, not just random link from the internet,
+        and even not "some google search link about this product" source, I need link specifically provided on the page.
+        Additionally, if the clinical evidence is provided right on the page or inside the text - it is also valid source.
+        All this agent shout retrieve is only clinical evidence information from just page related sources or directly from page.
+        Information must be copied in the scope of specified JSON required format (so this layer agents fill up JSON files using instruction sample).
+        There could be multiple clinical evidences, so agent actually needs to collect maximum valid evidences as it can.
+        The input of this agent is link from Orchestrator Claude Agent.
+        The output of this agent is JSON files inside one big JSON file with product info.
+
+    5. Certificate Evidence Analyzer Claude Agent (Product Page Layer):
+        Important Note:
+            Up to this step agent don't compute _dl layer JSONs, so we leave it empty up to now. This will be computed by special script later. We just collect primary info for it.
+        This agent gets the link from Orchestrator Claude Agent from Control Layer and trying to get all information provided on the page about product certificate evidences,
+        it could be some badge on the page, external document link or something else about certification, so agent even can go throught the links to get info,
+        the main condition is that there need to be some "on that specific product page" source, not just random link from the internet,
+        and even not "some google search link about this product" source, I need link specifically provided on the page.
+        Additionally, if the certificate evidence is provided right on the page or inside the text - it is also valid source.
+        Information must be copied in the scope of specified JSON required format (so this layer agents fill up JSON files using instruction sample).
+        There could be multiple certificate evidences, so agent actually needs to collect maximum valid evidences as it can.
+        The input of this agent is link from Orchestrator Claude Agent.
+        The output of this agent is JSON files inside one big JSON file with product info.
+
+    6. Anecdotal Evidence Analyzer Claude Agent (Product Page Layer):
+        Important Note:
+            Up to this step agent don't compute _dl layer JSONs, so we leave it empty up to now. This will be computed by special script later. We just collect primary info for it.
+        This agent gets the link from Orchestrator Claude Agent from Control Layer and trying to get all comments written on the page.
+        It also includes reviews, ratings text, Q&A snippets, and other anecdotal evidence written on the product page.
+        It must only collect anecdotal evidence that is directly available on that page or inside page-linked review/comment sections, 
+        including hidden UI elements such as sliders, expandable review blocks, tabs, pagination, or dynamically loaded comment widgets. The main condition is that there must be a source on that exact product page. 
+        Not random reviews from the internet, not search engine results, and not comments from unrelated pages.
+        Additionally, if short review fragments, star-rating summaries, or user experience quotes are shown directly on the page, they are also valid sources
+        All information retrieved by this agent must be copied in the scope of the specified JSON required format, 
+        so this layer agent fills JSON files using the instruction sample.
+        There could be multiple user comments and anecdotal evidence items, 
+        So the agent needs to collect the maximum valid amount it can from the page while preserving the original meaning and source context.
+        The input of this agent is the link from Orchestrator Claude Agent. 
+        The output of this agent is JSON files inside one big JSON file with product info.
+
+    7. Rating Score Analyzer Claude Agent (Product Page Layer):
+        Important Note:
+            Up to this step agent don't compute _dl layer JSONs, so we leave it empty up to now. This will be computed by special script later. We just collect primary info for it.
+        This agent gets the link from Orchestrator Claude Agent from Control Layer and tries to get all information provided on the page about product rating score.
+        It must retrieve rating widgit info, the value and amout of people.
+        Of course if it present on the page. Agent must try to find this info, if it is really apsent, then just skip this action.
+        The input of this agent is the link from Orchestrator Claude Agent. 
+        The output of this agent is JSON files inside one big JSON file with product info.
+
+    8. Value Rating Analyzer Claude Agent (Product Page Layer):
+        Important Note:
+            Up to this step agent don't compute _dl layer JSONs, so we leave it empty up to now. This will be computed by special script later. We just collect primary info for it.
+        This agent gets the link from Orchestrator Claude Agent from Control Layer and tries to get all information provided on the page about product value rating score.
+        It must retrieve value rating widgit info, the value and amount of people, if such value related rating is present on the page.
+        This should be some separate value score, like rating, but value. There is pretty often where this metric is apsent.
+        Agent must try to find this info, if it is really absent, then just skip this action.
+        The input of this agent is the link from Orchestrator Claude Agent.
+        The output of this agent is JSON files inside one big JSON file with product info.
+
+    9. Safety Score Analyzer Claude Agent (Product Page Layer):
+        Important Note:
+            Up to this step agent don't compute _dl layer JSONs, so we leave it empty up to now. This will be computed by special script later. We just collect primary info for it.
+        This agent gets the link from Orchestrator Claude Agent from Control Layer and tries to get all information provided on the page about product safety score.
+        This information could be placed in normal text blocks, supplement facts area, warning sections, tabs, expandable elements, images, labels, or other page UI elements. Of course if it present on the page.
+        And this is separate image based agent, aside of Picture Analyzer Claude Agent, the purpose of this one is concentrated on Safety Score.
+        The main condition is that this agent should collect only safety-related information from that exact product page and not from random internet sources.
+        The input of this agent is the link from Orchestrator Claude Agent.
+        The output of this agent is JSON files inside one big JSON file with product info.
+
+    10. Trust Score Analyzer Claude Agent (Product Page Layer):
+        Important Note:
+            Up to this step agent don't compute _dl layer JSONs, so we leave it empty up to now. This will be computed by special script later. We just collect primary info for it.
+        This agent gets the link from Orchestrator Claude Agent from Control Layer and tries to get all information provided on the page about product trust score.
+        This information could be placed in normal text blocks, rating widgit area, review sections, badges, 
+        certification blocks, product description, FAQ, tabs, expandable elements, images, labels, or other page UI elements.
+        Of course if it present on the page.
+        And this is separate image based agent, aside of Picture Analyzer Claude Agent, the purpose of this one is concentrated on Trust Score.
+        The main condition is that this agent should collect only trust related information from that exact product page and not from random internet sources.
+        The input of this agent is the link from Orchestrator Claude Agent.
+        The output of this agent is JSON files inside one big JSON file with product info.
+
+    11. JSON compilier Claude Agent (JSON layer):
+        Important Note:
+            Up to this step agent don't compute _dl layer JSONs, so we leave it empty up to now. This will be computed by special script later. We just collect primary info for it.
+        This agent needs to get all json files and create one big JSON for all table.
+        This agent just gives readyu JSON file to next agent called Scoring Claude Agent.
+        This agent should leave all _dl sub JSONs empty for this step.
+        The input of this agent are all JSON files + link from Orchestrator Claude Agent to prevent ambiguity.
+        The output of this agent is JSON files inside one big JSON file with product info.
+
+    12. Scoring Claude Agent (JSON layer):
+        Important Note:
+            This is the step where _dl layer JSONs are actually computed. In previous steps agents only collected primary raw product information, and now this agent uses that prepared data to fill all _dl JSON files.
+        This agent needs to go to "scoring" folder, then it should see "data_layer.txt" to understand what each score means,
+        and then use "scoring.py" script to compute all _dl JSON values.
+        This agent gets one big ready JSON from JSON compilier Claude Agent, then it must take all needed values for scoring from that JSON and run them through scoring.py.
+        The purpose of this agent is not to invent formulas, not to scrape new information, and not to manually reason about product page content again,
+        but just to correctly pass the already collected scoring related inputs into the script and get computed output from it.
+        This includes computing all derived layer values for RatingScore, ValueScore, EvidenceScore, SafetyScore, and TrustScore.
+        If some required values are absent, then agent should still run the script according to its logic,
+        and corresponding parts should remain empty, null, or zero depending on how scoring.py handles that case.
+        The main condition is that this agent should work only with already collected JSON data from the previous agents and only use data_layer.txt plus scoring.py as the scoring instruction and computation mechanism.
+        The input of this agent is one big JSON file from JSON compilier Claude Agent and link from Orchestrator Claude Agent to prevent ambiguity.
+        The output of this agent is one big JSON file with all computed _dl sub JSON files and old arranged static info sub JSON files and gave out one big JSON.
+
+    
+    13. SQL Query Compilier Claude Agent (JSON layer):
+        Important Note:
+            At this step all raw JSON files and all _dl JSON files are already prepared, so this agent does not compute scores and does not scrape anything from the page anymore.
+        This agent gets one big ready JSON from Scoring Claude Agent and based on that it must create final SQL query script for Supabase Data Base insertion using example sample.
+        This agent must take all information from ready JSON files and rewrite them into SQL INSERT queries for all needed tables according to project database schema.
+        The purpose of this agent is not to invent any new data, not to change anything, and not to recompute anything, but just to correctly transform final JSON structure into SQL insertion script.
+        This agent should preserve exact values from JSON, correctly map them to corresponding table columns, and keep the right insertion order so foreign key dependencies are not broken.
+        If some values are really absent in JSON, then this agent should insert null or skip corresponding optional fields according to table structure and existing project logic.
+        The main condition is that this agent should work only with already prepared final JSON data from previous agents and should not use random sources or do any new extraction by itself.
+        The input of this agent is one big JSON file from Scoring Claude Agent and link from Orchestrator Claude Agent to prevent ambiguity.
+        The output of this agent is final SQL query script for product insertion into Supabase Data Base.

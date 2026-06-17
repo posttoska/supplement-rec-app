@@ -1,0 +1,905 @@
+- generic [ref=e1]:
+  - navigation "Keyboard Navigation Quick Links" [ref=e2]:
+    - list:
+      - listitem:
+        - paragraph:
+          - link "Skip to Content" [ref=e3]:
+            - /url: "#MainContent"
+      - listitem:
+        - paragraph:
+          - link "Accessibility Statement" [ref=e4]:
+            - /url: /pages/accessibility-on-naturemade-com
+      - listitem:
+        - paragraph:
+          - button "Skip to help chat" [ref=e5]
+  - generic [ref=e6]:
+    - banner [ref=e8]:
+      - dialog "Nature Made Promos" [ref=e9]:
+        - generic [ref=e12]:
+          - button "Slide to Previous Promo" [ref=e13] [cursor=pointer]
+          - generic [ref=e16]:
+            - text: A delightful way to take care
+            - superscript [ref=e17]: ™
+            - link "Shop Gummies" [ref=e18] [cursor=pointer]:
+              - /url: https://www.naturemade.com/collections/adult-gummies
+          - button "Slide to Next Promo" [ref=e19] [cursor=pointer]
+      - link "Scroll to the top of the page." [ref=e1100] [cursor=pointer]:
+        - /url: "#MainContent"
+        - generic [ref=e1101]: Scroll to the top of the page.
+      - generic [ref=e20]:
+        - 'link "Nature Made Logo: Home" [ref=e22] [cursor=pointer]':
+          - /url: /
+          - img "Nature Made logo" [ref=e23]
+        - navigation "Inline Menu" [ref=e24]:
+          - list [ref=e25]:
+            - listitem [ref=e26]:
+              - link "Find where to buy our products" [ref=e27] [cursor=pointer]:
+                - /url: /pages/where-to-buy
+                - generic [ref=e28]: WHERE TO BUY
+            - listitem [ref=e29]:
+              - link "SIGN IN" [ref=e30] [cursor=pointer]:
+                - /url: /account/login
+                - generic [ref=e31]: SIGN IN
+            - listitem [ref=e32]:
+              - button "Wishlist" [ref=e33] [cursor=pointer]:
+                - img [ref=e34]
+                - generic [ref=e36]: Wishlist
+            - listitem [ref=e37]:
+              - search [ref=e38]:
+                - generic [ref=e39]:
+                  - searchbox "Search:" [ref=e40]
+                  - generic: "Search:"
+                  - generic: Best Sellers
+                  - status [ref=e41]
+                  - button "Search" [ref=e42] [cursor=pointer]:
+                    - img [ref=e43]
+        - button "Cart" [ref=e45] [cursor=pointer]:
+          - img [ref=e46]
+          - generic [ref=e48]: Cart
+      - navigation "main" [ref=e50]:
+        - list [ref=e51]:
+          - listitem [ref=e52]:
+            - button "Products" [ref=e53] [cursor=pointer]:
+              - text: Products
+              - img [ref=e55]
+          - listitem [ref=e57]:
+            - button "Find Vitamins For Me" [ref=e58] [cursor=pointer]:
+              - text: Find Vitamins For Me
+              - img [ref=e60]
+          - listitem [ref=e62]:
+            - button "Tips & Resources" [ref=e63] [cursor=pointer]:
+              - text: Tips & Resources
+              - img [ref=e65]
+          - listitem [ref=e67]:
+            - button "About" [ref=e68] [cursor=pointer]:
+              - text: About
+              - img [ref=e70]
+    - button "Message bubble icon Help" [ref=e72] [cursor=pointer]:
+      - img "Message bubble icon" [ref=e73]
+      - generic [ref=e79]: Help
+  - main [ref=e80]:
+    - generic [ref=e81]:
+      - navigation "breadcrumbs" [ref=e83]:
+        - list [ref=e84]:
+          - listitem [ref=e85]:
+            - link "Home" [ref=e86] [cursor=pointer]:
+              - /url: /
+            - text: /
+          - listitem [ref=e87]:
+            - link "Magnesium" [ref=e88] [cursor=pointer]:
+              - /url: /collections/magnesium
+      - generic [ref=e90]:
+        - generic [ref=e92]:
+          - link "Skip to product information" [ref=e93] [cursor=pointer]:
+            - /url: "#ProductInfo-template--20642763210891__main"
+          - generic [ref=e94]:
+            - region "thumbnails carousel" [ref=e95]:
+              - list [ref=e97]:
+                - listitem [ref=e98] [cursor=pointer]:
+                  - button "select image 1 of 11 thumbnail" [ref=e99]:
+                    - generic [ref=e100]: select image 1 of 11
+                    - generic [ref=e101]: thumbnail
+                - listitem [ref=e102] [cursor=pointer]:
+                  - button "select image 2 of 11 thumbnail" [ref=e103]:
+                    - generic [ref=e104]: select image 2 of 11
+                    - generic [ref=e105]: thumbnail
+                - listitem [ref=e106] [cursor=pointer]:
+                  - button "select image 3 of 11 thumbnail" [ref=e107]:
+                    - generic [ref=e108]: select image 3 of 11
+                    - generic [ref=e109]: thumbnail
+                - listitem [ref=e110] [cursor=pointer]:
+                  - button "select image 7 of 11 thumbnail" [ref=e111]:
+                    - generic [ref=e112]: select image 7 of 11
+                    - generic [ref=e113]: thumbnail
+                - listitem [ref=e114] [cursor=pointer]:
+                  - button "select image 8 of 11 thumbnail" [ref=e115]:
+                    - generic [ref=e116]: select image 8 of 11
+                    - generic [ref=e117]: thumbnail
+                - listitem [ref=e118] [cursor=pointer]:
+                  - button "select image 9 of 11 thumbnail" [ref=e119]:
+                    - generic [ref=e120]: select image 9 of 11
+                    - generic [ref=e121]: thumbnail
+                - listitem [ref=e122] [cursor=pointer]:
+                  - button "select image 10 of 11 thumbnail" [ref=e123]:
+                    - generic [ref=e124]: select image 10 of 11
+                    - generic [ref=e125]: thumbnail
+                - listitem [ref=e126] [cursor=pointer]:
+                  - button "select image 11 of 11 thumbnail" [ref=e127]:
+                    - generic [ref=e128]: select image 11 of 11
+                    - generic [ref=e129]: thumbnail
+            - generic [ref=e130]:
+              - region "product images carousel" [ref=e131]:
+                - generic [ref=e133]:
+                  - button "Magnesium 250 mg Tablets | 100" [ref=e134] [cursor=pointer]:
+                    - img "Magnesium 250 mg Tablets | 100" [ref=e136]
+                  - button [ref=e137] [cursor=pointer]:
+                    - img [ref=e139]
+                  - button [ref=e140] [cursor=pointer]:
+                    - img [ref=e142]
+                  - button [ref=e143] [cursor=pointer]:
+                    - img [ref=e145]
+                  - button [ref=e146] [cursor=pointer]:
+                    - img [ref=e148]
+                  - button [ref=e149] [cursor=pointer]:
+                    - img [ref=e151]
+                  - button [ref=e152] [cursor=pointer]:
+                    - img [ref=e154]
+                  - button [ref=e155] [cursor=pointer]:
+                    - img [ref=e157]
+                - button "Next" [ref=e158] [cursor=pointer]:
+                  - img [ref=e159]
+              - navigation "Social Sharing" [ref=e161]:
+                - paragraph [ref=e162]: "Share:"
+                - list [ref=e163]:
+                  - listitem [ref=e164]:
+                    - link "Share on Facebook Opens in a new window." [ref=e165] [cursor=pointer]:
+                      - /url: //www.facebook.com/sharer.php?u=https://www.naturemade.com/products/magnesium-250-mg-tablets
+                      - img [ref=e166]
+                      - generic [ref=e168]: Share on Facebook
+                      - generic [ref=e169]: Opens in a new window.
+                  - listitem [ref=e170]:
+                    - link "Share on X (formerly Twitter) Opens in a new window." [ref=e171] [cursor=pointer]:
+                      - /url: //x.com/share?text=&url=https://www.naturemade.com/products/magnesium-250-mg-tablets
+                      - img [ref=e172]
+                      - generic [ref=e174]: Share on X (formerly Twitter)
+                      - generic [ref=e175]: Opens in a new window.
+                  - listitem [ref=e176]:
+                    - link "Pin on Pinterest Opens in a new window." [ref=e177] [cursor=pointer]:
+                      - /url: //pinterest.com/pin/create/button/?url=https://www.naturemade.com/products/magnesium-250-mg-tablets&media=//www.naturemade.com/cdn/shop/files/NM1269PK001629MAGNESIUM_5A044150ccfront_1024x1024.png?v=1713890235&description=
+                      - img [ref=e178]
+                      - generic [ref=e180]: Pin on Pinterest
+                      - generic [ref=e181]: Opens in a new window.
+                  - listitem [ref=e182]:
+                    - link "Share via Email" [ref=e183] [cursor=pointer]:
+                      - /url: "mailto:?subject=Discover this product from Nature Made&body=Discover this product from Nature Made: Magnesium 250 mg Tablets\n%0D%0Ahttps://www.naturemade.com/products/magnesium-250-mg-tablets\n\n%0D%0A%0D%0AHelp meet your daily nutrient needs with 250 mg of Magnesium per tablet. This vital mineral helps relieve tension in the body.†"
+                      - img [ref=e184]
+                      - generic [ref=e186]: Share via Email
+                  - listitem [ref=e187]:
+                    - button "Share" [ref=e188] [cursor=pointer]:
+                      - img [ref=e189]
+                      - generic [ref=e191]: Share
+        - generic [ref=e193]:
+          - heading "Magnesium 250 mg Tablets" [level=1] [ref=e194]
+          - generic [ref=e196] [cursor=pointer]:
+            - generic [ref=e1103]:
+              - generic [ref=e1104]:
+                - button "average rating value is 4.5 of 5.":
+                  - generic:
+                    - img
+                    - img
+                    - img
+                    - img
+                    - img
+                  - generic: "4.5"
+                - button "Read 45 Reviews. Same page link. (45)":
+                  - generic: Read 45 Reviews. Same page link.
+                  - generic:
+                    - generic: (45)
+              - button "Write a review. This action will open a modal dialog." [ref=e1108]: Write a review
+            - button "Reviews Section Jump Link" [ref=e197]:
+              - generic [ref=e1109]: Scroll down to overall review ratings block.
+          - region "carousel" [ref=e198]:
+            - generic [ref=e200]:
+              - generic [ref=e203]: TABLET
+              - generic [ref=e204]:
+                - generic [ref=e206]: 250 mg
+                - generic [ref=e207]: STRENGTH
+              - generic [ref=e210]: Bone
+              - generic [ref=e213]: Heart
+              - generic [ref=e216]: Energy
+            - button "Next" [ref=e217] [cursor=pointer]:
+              - img [ref=e218]
+          - generic [ref=e223]:
+            - text: Help meet your daily nutrient needs with 250 mg of Magnesium per tablet. This vital mineral helps relieve tension in the body.
+            - superscript [ref=e224]: †
+          - group "Count" [ref=e226]:
+            - generic [ref=e227]: Count
+            - radio "100" [checked] [ref=e228]
+            - generic [ref=e229] [cursor=pointer]: "100"
+            - radio "200" [ref=e230]
+            - generic [ref=e231] [cursor=pointer]: "200"
+          - generic [ref=e232]:
+            - generic "1" [ref=e233]: Quantity
+            - generic [ref=e234]:
+              - button "Decrease quantity for Magnesium 250 mg Tablets" [ref=e235] [cursor=pointer]:
+                - generic [ref=e236]: Decrease quantity for Magnesium 250 mg Tablets
+                - img
+              - spinbutton "Quantity" [ref=e237]: "1"
+              - button "Increase quantity for Magnesium 250 mg Tablets" [ref=e238] [cursor=pointer]:
+                - generic [ref=e239]: Increase quantity for Magnesium 250 mg Tablets
+                - img
+          - generic [ref=e241]: "Serving size: 1 tablet"
+          - generic [ref=e244]:
+            - generic [ref=e252] [cursor=pointer]:
+              - radio "One-time purchase $6.19" [checked] [ref=e253]
+              - generic [ref=e254]:
+                - generic [ref=e255]: One-time purchase
+                - generic [ref=e256]: $6.19
+            - generic [ref=e257]:
+              - button "Add to cart" [ref=e258] [cursor=pointer]
+              - button "Add to your favorites." [ref=e259] [cursor=pointer]:
+                - img [ref=e260]
+                - generic [ref=e262]: Add to your favorites.
+      - generic [ref=e1112]:
+        - generic [ref=e1113]: Magnesium 250 mg Tablets
+        - generic [ref=e1114]:
+          - generic [ref=e1116]:
+            - generic [ref=e1117]: Count
+            - generic [ref=e1119] [cursor=pointer]:
+              - combobox "Select Option" [ref=e1120]: "100"
+              - listbox:
+                - option "100" [selected]
+                - option "200"
+          - button "Add to cart" [ref=e1121] [cursor=pointer]
+    - generic [ref=e265]:
+      - generic [ref=e269]:
+        - heading "Benefits" [level=2] [ref=e271]
+        - paragraph [ref=e272]: Magnesium is a multifaceted mineral with many roles in the body. It supports essential nerve, muscle and heart function, helps convert food into cellular energy, and helps relax the body. Nature Made® Magnesium provides 250 mg in one daily tablet.†
+        - list [ref=e273]:
+          - listitem [ref=e274]: Supports muscle relaxation, heart, nerve and bone health†
+          - listitem [ref=e275]: 1 daily tablet
+          - listitem [ref=e276]: No synthetic dyes, no artificial flavors, gluten free
+          - listitem [ref=e277]: "#1 Pharmacist Recommended Vitamin and Supplement Brand*"
+        - generic [ref=e279]:
+          - heading "Product Facts" [level=3] [ref=e280]
+          - list [ref=e281]:
+            - listitem [ref=e282]:
+              - generic [ref=e283]: SOURCED FROM HIGH QUALITY INGREDIENTS
+            - listitem [ref=e284]:
+              - generic [ref=e285]: CAN BE FOUND IN GREENS, NUTS, AND GRAINS
+      - generic [ref=e287]:
+        - heading "Key Benefits" [level=3] [ref=e290]
+        - generic [ref=e291]:
+          - paragraph [ref=e294]: BONE
+          - paragraph [ref=e297]: HEART
+          - paragraph [ref=e300]: ENERGY
+    - generic [ref=e304]:
+      - heading "Ingredients" [level=2] [ref=e306]
+      - generic [ref=e307]:
+        - list [ref=e311]:
+          - listitem [ref=e312]: Gluten Free
+          - listitem [ref=e314]: No Artificial Flavors
+          - listitem [ref=e316]: No Synthetic Dyes
+        - generic [ref=e318]:
+          - paragraph [ref=e319]: What's in our Magnesium 250 mg Tablets
+          - paragraph [ref=e320]:
+            - strong [ref=e321]: "Amount Per Serving:"
+            - text: 250 mg Magnesium (as Magnesium Oxide)
+          - paragraph [ref=e322]: "Item #1269"
+          - img "Product Ingredients Callout" [ref=e324]
+      - button "How To Read A Supplement Label" [ref=e326] [cursor=pointer]:
+        - generic [ref=e331]: How To Read A Supplement Label
+    - generic [ref=e335]:
+      - heading "Nutrient Shortfalls" [level=2] [ref=e337]
+      - generic [ref=e338]:
+        - generic [ref=e339]:
+          - generic [ref=e340]:
+            - heading "What dietary shortfalls does this product address?" [level=3] [ref=e341]
+            - paragraph [ref=e343]: Magnesium is an essential mineral that assists in more than 300 metabolic reactions in the body, however, over half of U.S. adults (54%) don’t consume enough Magnesium in their daily diet [1].†
+          - img "Shortfalls Image 1" [ref=e345]
+        - generic [ref=e346]:
+          - generic [ref=e347]:
+            - heading "Where do we normally get this product from?" [level=3] [ref=e348]
+            - paragraph [ref=e350]: Food sources of magnesium include whole grains (e.g., brown rice, oat bran, whole wheat), dark green leafy vegetables, nuts and beans.
+          - img "Shortfalls Image 2" [ref=e352]
+        - generic [ref=e353]:
+          - generic [ref=e354]:
+            - heading "Who might need to take this product?" [level=3] [ref=e355]
+            - paragraph [ref=e357]: Glad you asked! If your diet lacks Magnesium-rich foods, a Magnesium supplement may help meet your dietary needs. Health experts recommend a daily dietary intake of 400–420 mg/day for men and 310–320 mg/day for women.
+          - img "Shortfalls Image 3" [ref=e359]
+    - generic [ref=e365]:
+      - heading "Dosage & Interactions" [level=2] [ref=e367]
+      - heading "Suggested Use" [level=3] [ref=e368]
+      - paragraph [ref=e369]: Adults, take 1 tablet daily with water and a meal.
+      - heading "Interactions" [level=3] [ref=e370]
+      - paragraph [ref=e371]: Given that no two people are alike, if you are taking any medications you should be aware that potential drug-nutrient interactions may occur and are encouraged to consult a healthcare professional before using this product.
+      - heading "Use Caution" [level=3] [ref=e372]:
+        - img [ref=e373]
+        - text: Use Caution
+      - paragraph [ref=e375]: If you have kidney disease or are taking any medication, consult your physician before use. Current research indicates that this supplement should be used with caution when taking certain prescription drugs including antibiotics and osteoporosis medications (bisphosphonates).
+    - generic [ref=e378]:
+      - generic [ref=e379]:
+        - paragraph [ref=e380]: "*Based on a survey of pharmacists who recommend branded vitamins and supplements."
+        - paragraph [ref=e381]:
+          - strong [ref=e382]: † These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.
+      - generic [ref=e383]:
+        - heading "References" [level=4] [ref=e384]
+        - paragraph [ref=e385]: "1. Reider CA, Chung RY, Devarshi PP, Grant RW, Hazels Mitmesser S. Inadequacy of Immune Health Nutrients: Intakes in US Adults, the 2005-2016 NHANES. Nutrients. 2020;12(6):1735. Published 2020 Jun 10."
+        - paragraph [ref=e386]: "2. National Institutes of Health. Magnesium. June 2, 2022. Accessed on June 3, 2022: https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/."
+    - generic [ref=e388]:
+      - heading "Compare with similar products" [level=2] [ref=e392]
+      - generic [ref=e394]:
+        - list [ref=e400]:
+          - listitem [ref=e401]:
+            - generic [ref=e402]:
+              - img [ref=e405]
+              - img [ref=e420]
+          - listitem [ref=e437]:
+            - generic [ref=e438]:
+              - img [ref=e441]
+              - img [ref=e452]
+          - listitem [ref=e465]:
+            - generic [ref=e466]:
+              - img [ref=e469]
+              - img [ref=e480]
+          - listitem [ref=e493]:
+            - generic [ref=e494]:
+              - img [ref=e497]
+              - img [ref=e508]
+        - button "Next" [ref=e523] [cursor=pointer]:
+          - img [ref=e524]
+    - generic [ref=e528]:
+      - generic [ref=e529]:
+        - heading "Related Resources" [level=2] [ref=e534]
+        - region "carousel" [ref=e535]:
+          - list [ref=e538]:
+            - listitem [ref=e539]
+            - listitem [ref=e548]
+            - listitem [ref=e557]
+      - link "Explore All Articles" [ref=e567] [cursor=pointer]:
+        - /url: /blogs/health-articles
+        - img [ref=e568]
+        - generic [ref=e570]: Explore All Articles
+    - generic [ref=e572]:
+      - generic [ref=e576]:
+        - generic [ref=e577]:
+          - heading "Questions?" [level=2] [ref=e578]
+          - link "VIEW ALL FAQ View all FAQ on Questions?" [ref=e579] [cursor=pointer]:
+            - /url: /pages/faq
+            - text: VIEW ALL FAQ
+            - generic [ref=e580]: View all FAQ on Questions?
+        - paragraph [ref=e581]: "See our frequently asked questions below:"
+      - list [ref=e585]:
+        - listitem [ref=e586]:
+          - button "What does magnesium help with?" [ref=e588] [cursor=pointer]:
+            - heading "What does magnesium help with?" [level=2] [ref=e589]
+        - listitem [ref=e590]:
+          - button "Should I take a magnesium supplement?" [ref=e592] [cursor=pointer]:
+            - heading "Should I take a magnesium supplement?" [level=2] [ref=e593]
+        - listitem [ref=e594]:
+          - button "What is magnesium?" [ref=e596] [cursor=pointer]:
+            - heading "What is magnesium?" [level=2] [ref=e597]
+        - listitem [ref=e598]:
+          - button "Where does magnesium come from?" [ref=e600] [cursor=pointer]:
+            - heading "Where does magnesium come from?" [level=2] [ref=e601]
+        - listitem [ref=e602]:
+          - button "When does this product expire?" [ref=e604] [cursor=pointer]:
+            - heading "When does this product expire?" [level=2] [ref=e605]
+        - listitem [ref=e606]:
+          - button "Why do I want Subscribe & Save?" [ref=e608] [cursor=pointer]:
+            - heading "Why do I want Subscribe & Save?" [level=2] [ref=e609]
+        - listitem [ref=e610]:
+          - button "Why is a two-pack required for my subscription?" [ref=e612] [cursor=pointer]:
+            - heading "Why is a two-pack required for my subscription?" [level=2] [ref=e613]
+    - generic [ref=e1122]:
+      - generic [ref=e1123]:
+        - heading "Reviews" [level=2] [ref=e1124]
+        - generic [ref=e1126]:
+          - alert [ref=e1127]
+          - generic [ref=e1128]:
+            - generic [ref=e1129]:
+              - button "Authentic Reviews" [ref=e1132] [cursor=pointer]:
+                - img "The trustmark icon that reveals a popup describing BV authenticity" [ref=e1133]
+              - generic [ref=e1134]:
+                - generic [ref=e1136]:
+                  - heading "Rating Snapshot" [level=3] [ref=e1137]
+                  - generic [ref=e1138]:
+                    - generic [ref=e1139]: Select a row below to filter reviews.
+                    - group "Rating Snapshot" [ref=e1140]:
+                      - button "36 reviews with 5 stars." [ref=e1141]:
+                        - paragraph [ref=e1142]:
+                          - text: 5 stars
+                          - generic [ref=e1143]: stars
+                        - generic [ref=e1146]:
+                          - text: "36"
+                          - generic [ref=e1147]: 36 reviews with 5 stars.
+                      - button "4 reviews with 4 stars." [ref=e1148]:
+                        - paragraph [ref=e1149]:
+                          - text: 4 stars
+                          - generic [ref=e1150]: stars
+                        - generic [ref=e1153]:
+                          - text: "4"
+                          - generic [ref=e1154]: 4 reviews with 4 stars.
+                      - button "1 review with 3 stars." [ref=e1155]:
+                        - paragraph [ref=e1156]:
+                          - text: 3 stars
+                          - generic [ref=e1157]: stars
+                        - generic [ref=e1160]:
+                          - text: "1"
+                          - generic [ref=e1161]: 1 review with 3 stars.
+                      - button "1 review with 2 stars." [ref=e1162]:
+                        - paragraph [ref=e1163]:
+                          - text: 2 stars
+                          - generic [ref=e1164]: stars
+                        - generic [ref=e1167]:
+                          - text: "1"
+                          - generic [ref=e1168]: 1 review with 2 stars.
+                      - button "3 reviews with 1 star." [ref=e1169]:
+                        - paragraph [ref=e1170]:
+                          - text: 1 star
+                          - generic [ref=e1171]: stars
+                        - generic [ref=e1174]:
+                          - text: "3"
+                          - generic [ref=e1175]: 3 reviews with 1 star.
+                - region "Overall Rating" [ref=e1177]:
+                  - heading "Overall Rating" [level=3] [ref=e1178]
+                  - generic [ref=e1179]:
+                    - generic [ref=e1180]:
+                      - generic [ref=e1181]: "4.5"
+                      - button "4.5 out of 5 stars. Read 45 reviews for Magnesium 250 mg Tablets. This action will navigate to reviews." [ref=e1182] [cursor=pointer]:
+                        - generic [ref=e1183]:
+                          - generic [ref=e1184]:
+                            - img [ref=e1185]
+                            - img [ref=e1187]
+                            - img [ref=e1189]
+                            - img [ref=e1191]
+                            - img [ref=e1193]
+                          - text: 45 Reviews
+                    - generic [ref=e1195]: 7 out of 11 (64%) reviewers recommend this product
+                - generic [ref=e1197]:
+                  - heading "Review this Product" [level=3] [ref=e1198]
+                  - group "Rating is 0 (out of 5 stars)." [ref=e1200]:
+                    - button "Select to rate the item with 1 star. This action will open submission form." [ref=e1201]:
+                      - img [ref=e1203] [cursor=pointer]
+                      - generic [ref=e1210]: Select to rate the item with 1 star. This action will open submission form.
+                    - button "Select to rate the item with 2 stars. This action will open submission form." [ref=e1211]:
+                      - img [ref=e1213] [cursor=pointer]
+                      - generic [ref=e1220]: Select to rate the item with 2 stars. This action will open submission form.
+                    - button "Select to rate the item with 3 stars. This action will open submission form." [ref=e1221]:
+                      - img [ref=e1223] [cursor=pointer]
+                      - generic [ref=e1230]: Select to rate the item with 3 stars. This action will open submission form.
+                    - button "Select to rate the item with 4 stars. This action will open submission form." [ref=e1231]:
+                      - img [ref=e1233] [cursor=pointer]
+                      - generic [ref=e1240]: Select to rate the item with 4 stars. This action will open submission form.
+                    - button "Select to rate the item with 5 stars. This action will open submission form." [ref=e1241]:
+                      - img [ref=e1243] [cursor=pointer]
+                      - generic [ref=e1250]: Select to rate the item with 5 stars. This action will open submission form.
+                  - generic [ref=e1252]: Adding a review will require a valid email for verification
+              - generic [ref=e1253]:
+                - heading "Average Customer Ratings" [level=3] [ref=e1254]
+                - generic [ref=e1255]:
+                  - generic [ref=e1256]: Effectiveness
+                  - generic [ref=e1257]: Effectiveness, 3.7 out of 5
+                  - generic [ref=e1265]: "3.7"
+                - generic [ref=e1266]:
+                  - generic [ref=e1267]: Value
+                  - generic [ref=e1268]: Value, 3.8 out of 5
+                  - generic [ref=e1276]: "3.8"
+            - generic [ref=e1283]:
+              - heading "Filter Reviews" [level=3] [ref=e1284]
+              - search "Search topics and reviews search region" [ref=e1287]:
+                - generic [ref=e1288]: Search topics and reviews search region
+                - textbox "Search topics and reviews" [ref=e1289]
+                - img [ref=e1291] [cursor=pointer]
+              - generic [ref=e1293]:
+                - combobox "Menu, Filter by Rating" [ref=e1295] [cursor=pointer]:
+                  - text: Rating
+                  - img [ref=e1297]
+                - combobox "Menu, Filter by Gender" [ref=e1303] [cursor=pointer]:
+                  - text: Gender
+                  - img [ref=e1305]
+                - combobox "Menu, Filter by Age" [ref=e1311] [cursor=pointer]:
+                  - text: Age
+                  - img [ref=e1313]
+                - combobox "Menu, Filter by I use this product" [ref=e1319] [cursor=pointer]:
+                  - text: I use this product
+                  - img [ref=e1321]
+                - combobox "Menu, Filter by Locale" [ref=e1327] [cursor=pointer]:
+                  - text: Locale
+                  - img [ref=e1329]
+            - generic [ref=e1334]:
+              - alert [ref=e1335]
+              - alert [ref=e1336]: 1 to 4 of 45 Reviews .
+              - generic [ref=e1337]:
+                - generic [ref=e1338]: 1 – 4 of 45 Reviews
+                - generic [ref=e1343]:
+                  - generic [ref=e1345]: Sort by
+                  - combobox "Menu, Sort by Highest to Lowest Rating." [ref=e1346] [cursor=pointer]:
+                    - generic [ref=e1348]: Highest to Lowest Rating
+                  - img [ref=e1350]
+            - region "Reviews" [ref=e1355]:
+              - region "1 out of 4 Reviews, Ratings 5 out of 5." [ref=e1356]:
+                - generic [ref=e1358]:
+                  - generic [ref=e1360]:
+                    - button "See Daniel profile. This action will open a modal dialog." [ref=e1361]: Daniel
+                    - generic [ref=e1362]:
+                      - generic [ref=e1363]: Albany, GA
+                      - generic [ref=e1365]:
+                        - generic [ref=e1367]:
+                          - text: Reviews
+                          - generic [ref=e1368]: "4"
+                        - generic [ref=e1370]:
+                          - text: Votes
+                          - generic [ref=e1371]: "0"
+                      - generic [ref=e1373]:
+                        - generic [ref=e1375]:
+                          - text: Gender
+                          - generic [ref=e1376]: Male
+                        - generic [ref=e1378]:
+                          - text: Age
+                          - generic [ref=e1379]: 65 or over
+                  - generic [ref=e1381]:
+                    - generic [ref=e1382]:
+                      - generic [ref=e1383]:
+                        - img "5 out of 5 stars." [ref=e1384]:
+                          - generic [ref=e1385]:
+                            - img [ref=e1386]
+                            - img [ref=e1388]
+                            - img [ref=e1390]
+                            - img [ref=e1392]
+                            - img [ref=e1394]
+                          - generic [ref=e1396]: 5 out of 5 stars.
+                        - generic [ref=e1397]:
+                          - heading "Excellent Vitamin!" [level=3] [ref=e1398]
+                          - generic [ref=e1402]: 7 days ago
+                      - generic [ref=e1404]:
+                        - generic [ref=e1405]: I am 74, and have been taking Nature Made products for years. I go to my doctor for routing blood tests every three months. She tells me she wishes she had my heart and system. I attribute a lot of this to the Nature Made products I take daily, and have been taking daily for years. As an ex cop and firefighter, I did my body, and lungs, no favors in my careers. So everything helps, especially now at my age. It's Nature Made for me!
+                        - generic [ref=e1411]:
+                          - generic [ref=e1412]: I use this product
+                          - text: Daily
+                        - group "Content helpfulness" [ref=e1415]:
+                          - generic [ref=e1417]: Helpful?
+                          - generic [ref=e1418]:
+                            - 'button "Yes: 0 people found this review by Daniel helpful." [ref=e1419] [cursor=pointer]':
+                              - generic [ref=e1420]:
+                                - img [ref=e1422]
+                                - generic [ref=e1424]: (0)
+                              - alert
+                            - 'button "No: 0 people did not find this review by Daniel helpful." [ref=e1426] [cursor=pointer]':
+                              - generic [ref=e1427]:
+                                - img [ref=e1428]
+                                - generic [ref=e1430]: (0)
+                              - alert
+                            - generic [ref=e1432]:
+                              - button "Report this review Excellent Vitamin! by Daniel as inappropriate." [ref=e1433] [cursor=pointer]: Report
+                              - alert
+                    - generic [ref=e1436]:
+                      - generic [ref=e1437]: Effectiveness
+                      - generic [ref=e1438]: Effectiveness, 5.0 out of 5
+                      - generic [ref=e1445]: "5.0"
+                      - generic [ref=e1446]: Value
+                      - generic [ref=e1447]: Value, 5.0 out of 5
+                      - generic [ref=e1454]: "5.0"
+              - region "2 out of 4 Reviews, Ratings 5 out of 5." [ref=e1455]:
+                - generic [ref=e1457]:
+                  - generic [ref=e1459]:
+                    - button "See GFFillhart profile. This action will open a modal dialog." [ref=e1460]: GFFillhart
+                    - generic [ref=e1461]:
+                      - generic [ref=e1462]: Virginia
+                      - generic [ref=e1464]:
+                        - generic [ref=e1466]:
+                          - text: Review
+                          - generic [ref=e1467]: "1"
+                        - generic [ref=e1469]:
+                          - text: Votes
+                          - generic [ref=e1470]: "0"
+                      - generic [ref=e1472]:
+                        - generic [ref=e1474]:
+                          - text: Gender
+                          - generic [ref=e1475]: Male
+                        - generic [ref=e1477]:
+                          - text: Age
+                          - generic [ref=e1478]: 45 to 54
+                  - generic [ref=e1480]:
+                    - generic [ref=e1481]:
+                      - generic [ref=e1482]:
+                        - img "5 out of 5 stars." [ref=e1483]:
+                          - generic [ref=e1484]:
+                            - img [ref=e1485]
+                            - img [ref=e1487]
+                            - img [ref=e1489]
+                            - img [ref=e1491]
+                            - img [ref=e1493]
+                          - generic [ref=e1495]: 5 out of 5 stars.
+                        - generic [ref=e1496]:
+                          - heading "Good, reliable product." [level=3] [ref=e1497]
+                          - generic [ref=e1501]: 7 days ago
+                      - generic [ref=e1503]:
+                        - generic [ref=e1504]: Excellent product. I’ve been taking this and other Nature Made supplements for years to offset my difficulty retaining minerals. This is one of the few with no soy, which my body can’t tolerate.
+                        - generic [ref=e1510]:
+                          - generic [ref=e1511]: I use this product
+                          - text: Daily
+                        - group "Content helpfulness" [ref=e1514]:
+                          - generic [ref=e1516]: Helpful?
+                          - generic [ref=e1517]:
+                            - 'button "Yes: 0 people found this review by GFFillhart helpful." [ref=e1518] [cursor=pointer]':
+                              - generic [ref=e1519]:
+                                - img [ref=e1521]
+                                - generic [ref=e1523]: (0)
+                              - alert
+                            - 'button "No: 0 people did not find this review by GFFillhart helpful." [ref=e1525] [cursor=pointer]':
+                              - generic [ref=e1526]:
+                                - img [ref=e1527]
+                                - generic [ref=e1529]: (0)
+                              - alert
+                            - generic [ref=e1531]:
+                              - button "Report this review Good, reliable product. by GFFillhart as inappropriate." [ref=e1532] [cursor=pointer]: Report
+                              - alert
+                    - generic [ref=e1535]:
+                      - generic [ref=e1536]: Effectiveness
+                      - generic [ref=e1537]: Effectiveness, 5.0 out of 5
+                      - generic [ref=e1544]: "5.0"
+                      - generic [ref=e1545]: Value
+                      - generic [ref=e1546]: Value, 5.0 out of 5
+                      - generic [ref=e1553]: "5.0"
+      - button "VIEW MORE reviews" [active] [ref=e1751] [cursor=pointer]:
+        - img [ref=e1752]
+        - generic [ref=e1754]:
+          - text: VIEW MORE
+          - generic [ref=e1755]: reviews
+    - generic [ref=e737]:
+      - heading "Explore More" [level=2] [ref=e740]
+      - generic [ref=e742]:
+        - tablist [ref=e743]:
+          - tab "You may also like" [selected] [ref=e744] [cursor=pointer]
+          - tab "Collections" [ref=e745] [cursor=pointer]
+        - tabpanel "You may also like" [ref=e747]:
+          - region "carousel" [ref=e749]:
+            - list [ref=e753]:
+              - listitem [ref=e754]:
+                - generic [ref=e755]:
+                  - generic [ref=e756]:
+                    - paragraph [ref=e757]
+                    - paragraph [ref=e758]
+                  - generic [ref=e768]:
+                    - generic [ref=e769]:
+                      - paragraph [ref=e770]
+                      - paragraph [ref=e771]
+                    - generic [ref=e780]:
+                      - generic [ref=e781]:
+                        - paragraph [ref=e782]
+                        - paragraph [ref=e783]
+                      - generic [ref=e784]:
+                        - paragraph [ref=e785]
+                        - paragraph [ref=e786]
+              - listitem [ref=e791]:
+                - generic [ref=e792]:
+                  - generic [ref=e793]:
+                    - paragraph [ref=e794]
+                    - paragraph [ref=e795]
+                  - generic [ref=e805]:
+                    - generic [ref=e806]:
+                      - paragraph [ref=e807]
+                      - paragraph [ref=e808]
+                    - generic [ref=e817]:
+                      - generic [ref=e818]:
+                        - paragraph [ref=e819]
+                        - paragraph [ref=e820]
+                      - generic [ref=e821]:
+                        - paragraph [ref=e822]
+                        - paragraph [ref=e823]
+              - listitem [ref=e828]:
+                - generic [ref=e829]:
+                  - generic [ref=e830]:
+                    - paragraph [ref=e831]
+                    - paragraph [ref=e832]
+                  - generic [ref=e842]:
+                    - generic [ref=e843]:
+                      - paragraph [ref=e844]
+                      - paragraph [ref=e845]
+                    - generic [ref=e854]:
+                      - generic [ref=e855]:
+                        - paragraph [ref=e856]
+                        - paragraph [ref=e857]
+                      - generic [ref=e858]:
+                        - paragraph [ref=e859]
+                        - paragraph [ref=e860]
+              - listitem [ref=e865]:
+                - generic [ref=e866]:
+                  - generic [ref=e867]:
+                    - paragraph [ref=e868]
+                    - paragraph [ref=e869]
+                  - generic [ref=e879]:
+                    - generic [ref=e880]:
+                      - paragraph [ref=e881]
+                      - paragraph [ref=e882]
+                    - generic [ref=e891]:
+                      - generic [ref=e892]:
+                        - paragraph [ref=e893]
+                        - paragraph [ref=e894]
+                      - generic [ref=e895]:
+                        - paragraph [ref=e896]
+                        - paragraph [ref=e897]
+  - contentinfo [ref=e904]:
+    - generic [ref=e906]:
+      - text: →
+      - generic [ref=e908]:
+        - navigation "Products" [ref=e909]:
+          - strong [ref=e910]: Products
+          - list [ref=e911]:
+            - listitem [ref=e912]:
+              - link "Shop All" [ref=e913] [cursor=pointer]:
+                - /url: /collections/shop-all
+            - listitem [ref=e914]:
+              - link "Gummies" [ref=e915] [cursor=pointer]:
+                - /url: /collections/adult-gummies
+            - listitem [ref=e916]:
+              - link "Multivitamins" [ref=e917] [cursor=pointer]:
+                - /url: /collections/multivitamins
+            - listitem [ref=e918]:
+              - link "Wellblends" [ref=e919] [cursor=pointer]:
+                - /url: /collections/wellblends
+            - listitem [ref=e920]:
+              - link "Best Sellers" [ref=e921] [cursor=pointer]:
+                - /url: /collections/best-sellers
+            - listitem [ref=e922]:
+              - link "Bundles" [ref=e923] [cursor=pointer]:
+                - /url: /collections/bundles
+            - listitem [ref=e924]:
+              - link "Subscribe & Save" [ref=e925] [cursor=pointer]:
+                - /url: /pages/subscriptions
+        - navigation "Nature Made" [ref=e926]:
+          - strong [ref=e927]: Nature Made
+          - list [ref=e928]:
+            - listitem [ref=e929]:
+              - link "About Us" [ref=e930] [cursor=pointer]:
+                - /url: /pages/about-us
+            - listitem [ref=e931]:
+              - link "Help" [ref=e932] [cursor=pointer]:
+                - /url: /pages/help-center
+            - listitem [ref=e933]:
+              - link "Become an Affiliate" [ref=e934] [cursor=pointer]:
+                - /url: /pages/affiliates
+            - listitem [ref=e935]:
+              - link "Accessibility" [ref=e936] [cursor=pointer]:
+                - /url: /pages/accessibility-on-naturemade-com
+            - listitem [ref=e937]:
+              - button "Find where to buy our products" [ref=e938] [cursor=pointer]:
+                - generic [ref=e939]: Where To Buy
+        - navigation "Our Brands" [ref=e940]:
+          - strong [ref=e941]: Our Brands
+          - list [ref=e942]:
+            - listitem [ref=e943]:
+              - link "Equelle Opens in a new window." [ref=e944] [cursor=pointer]:
+                - /url: https://equelle.com/
+                - text: Equelle
+                - generic [ref=e945]: Opens in a new window.
+            - listitem [ref=e946]:
+              - link "MegaFood Opens in a new window." [ref=e947] [cursor=pointer]:
+                - /url: https://www.megafood.com/
+                - text: MegaFood
+                - generic [ref=e948]: Opens in a new window.
+            - listitem [ref=e949]:
+              - link "Uqora Opens in a new window." [ref=e950] [cursor=pointer]:
+                - /url: https://uqora.com/
+                - text: Uqora
+                - generic [ref=e951]: Opens in a new window.
+          - separator [ref=e952]
+          - list [ref=e953]:
+            - listitem [ref=e954]:
+              - link "Healthcare Professionals" [ref=e955] [cursor=pointer]:
+                - /url: /pages/hcp-resources
+        - button "Cookie Settings" [ref=e956] [cursor=pointer]
+        - link "Your Privacy Choices" [ref=e957] [cursor=pointer]:
+          - /url: /pages/manage-your-data
+      - generic [ref=e959]:
+        - strong [ref=e960]: Sign Up for the newsletter
+        - paragraph [ref=e961]: Receive the Latest News and Special Offers!
+        - generic [ref=e966]:
+          - generic [ref=e970]:
+            - textbox "Your email" [ref=e973]
+            - button "SUBMIT→" [ref=e974] [cursor=pointer]
+          - alert [ref=e975]
+        - navigation "Social media links" [ref=e976]:
+          - strong [ref=e977]: Follow Us
+          - list [ref=e978]:
+            - listitem [ref=e979]:
+              - link "Opens in a new window. Instagram" [ref=e980] [cursor=pointer]:
+                - /url: https://www.instagram.com/naturemadevitamins/
+                - img [ref=e981]
+                - generic [ref=e983]: Opens in a new window.
+                - generic [ref=e984]: Instagram
+            - listitem [ref=e985]:
+              - link "Opens in a new window. TikTok" [ref=e986] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@naturemadevitamins
+                - img [ref=e987]
+                - generic [ref=e989]: Opens in a new window.
+                - generic [ref=e990]: TikTok
+            - listitem [ref=e991]:
+              - link "Opens in a new window. Facebook" [ref=e992] [cursor=pointer]:
+                - /url: https://www.facebook.com/naturemade
+                - img [ref=e993]
+                - generic [ref=e995]: Opens in a new window.
+                - generic [ref=e996]: Facebook
+            - listitem [ref=e997]:
+              - link "Opens in a new window. X" [ref=e998] [cursor=pointer]:
+                - /url: https://x.com/naturemade
+                - img [ref=e999]
+                - generic [ref=e1001]: Opens in a new window.
+                - generic [ref=e1002]: X
+            - listitem [ref=e1003]:
+              - link "Opens in a new window. Pinterest" [ref=e1004] [cursor=pointer]:
+                - /url: https://www.pinterest.com/naturemadevitamins/
+                - img [ref=e1005]
+                - generic [ref=e1007]: Opens in a new window.
+                - generic [ref=e1008]: Pinterest
+            - listitem [ref=e1009]:
+              - link "Opens in a new window. YouTube" [ref=e1010] [cursor=pointer]:
+                - /url: https://www.youtube.com/user/naturemade
+                - img [ref=e1011]
+                - generic [ref=e1013]: Opens in a new window.
+                - generic [ref=e1014]: YouTube
+            - listitem [ref=e1015]:
+              - link "Opens in a new window. LinkedIn" [ref=e1016] [cursor=pointer]:
+                - /url: https://www.linkedin.com/company/pharmavite
+                - img [ref=e1017]
+                - generic [ref=e1019]: Opens in a new window.
+                - generic [ref=e1020]: LinkedIn
+    - generic [ref=e1024]:
+      - img "#" [ref=e1025]
+      - generic [ref=e1027]:
+        - img "1" [ref=e1028]
+        - img "1" [ref=e1030]
+      - img "Pharmacist Recommended" [ref=e1033]
+      - generic [ref=e1056]:
+        - text: Vitamin &
+        - text: Supplement
+        - text: Brand*
+    - generic [ref=e1059]:
+      - generic [ref=e1061]:
+        - 'link "Nature Made Logo: Home" [ref=e1062] [cursor=pointer]':
+          - /url: /
+          - img "Naturemade logo" [ref=e1063]
+        - link "Pharmavite logo Opens in a new window." [ref=e1064] [cursor=pointer]:
+          - /url: https://www.pharmavite.com
+          - img "Pharmavite logo" [ref=e1065]
+          - generic [ref=e1066]: Opens in a new window.
+      - paragraph [ref=e1068]: "*Based on a survey of pharmacists who recommend branded vitamins and supplements."
+      - paragraph [ref=e1070]: Nature Made may make changes to products from time to time. Please consult the label on the product that you purchased for the most accurate product information.
+      - paragraph [ref=e1073]:
+        - superscript [ref=e1074]: †
+        - text: These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease.
+    - generic [ref=e1077]:
+      - paragraph [ref=e1079]: © 2002 - 2026 Pharmavite LLC. All Rights Reserved
+      - navigation "Legal Links" [ref=e1080]:
+        - list [ref=e1081]:
+          - listitem [ref=e1082]:
+            - link "CA Collection Notice Opens in a new window." [ref=e1083] [cursor=pointer]:
+              - /url: /policies/privacy-policy#CATEGORIES-OF-PERSONAL
+              - text: CA Collection Notice
+              - generic [ref=e1084]: Opens in a new window.
+            - text: "|"
+          - listitem [ref=e1085]:
+            - link "Terms of Use Opens in a new window." [ref=e1086] [cursor=pointer]:
+              - /url: https://www.naturemade.com/policies/terms-of-service
+              - text: Terms of Use
+              - generic [ref=e1087]: Opens in a new window.
+            - text: "|"
+          - listitem [ref=e1088]:
+            - link "Privacy Policy Opens in a new window." [ref=e1089] [cursor=pointer]:
+              - /url: /policies/privacy-policy
+              - text: Privacy Policy
+              - generic [ref=e1090]: Opens in a new window.
+            - text: "|"
+          - listitem [ref=e1091]:
+            - link "Consumer Health Data Privacy Policy Opens in a new window." [ref=e1092] [cursor=pointer]:
+              - /url: /pages/consumer-health-data-privacy-policy
+              - text: Consumer Health Data Privacy Policy
+              - generic [ref=e1093]: Opens in a new window.
+            - text: "|"
+          - listitem [ref=e1094]:
+            - link "Accessibility Opens in a new window." [ref=e1095] [cursor=pointer]:
+              - /url: /pages/accessibility-on-naturemade-com
+              - text: Accessibility
+              - generic [ref=e1096]: Opens in a new window.
+  - dialog [ref=e1750]

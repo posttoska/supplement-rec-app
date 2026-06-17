@@ -1,0 +1,140 @@
+{
+  "_dl_tables_example": [
+    {
+      "product_estimation_dl":
+        {
+          "product_id": "",
+          "dataset_version": "1",
+          "rating_score": "",
+          "safety_score": "",
+          "evidence_score": "",
+          "clinical_score": "",
+          "cirtificate_score": "",
+          "anecdotal_score": "",
+          "value_score": "",
+          "trust_score": "",
+          "estimate_version": "v1",
+          "estimate_computed_at": "ISO-8601 timestamp | null"
+        }
+    },
+
+    {
+      "product_evidences_dl":
+        {
+          "product_evidence_id": "",
+          "product_id": "",
+          "evidence_score_0_100": "",
+          "clinical_score_0_100": "",
+          "cirtificate_score_0_100": "",
+          "anecdotal_score_0_100": "",
+          "clinical_score_unbounded": null,
+          "cirtificate_score_unbounded": null,
+          "anecdotal_score_unbounded": null,
+          "clinical_score_avg": null,
+          "cirtificate_score_avg": null,
+          "anecdotal_score_avg": null,
+          "clinical_evidence_w": "1.5",
+          "cirtificate_evidence_w": "1.2",
+          "anecdotal_evidence_w": "0.8"
+        }
+    },
+
+    {
+      "product_goals_dl":
+        [
+          {
+            "product_goal_id": "",
+            "product_id": "",
+            "goal_confidence_0_100": "41",
+            "goal_confidence": "0.42",
+            "goal_confidence_unbounded": "1.66",
+            "goal_reason_number": "1",
+            "confidence_method": "log + sigm",
+            "confidence_method_version": "v1",
+            "computed_at": "ISO-8601 timestamp | null"
+          },
+
+          {
+            "product_goal_id": "",
+            "product_id": "",
+            "goal_confidence_0_100": "41",
+            "goal_confidence": "0.42",
+            "goal_confidence_unbounded": "1.66",
+            "goal_reason_number": "1",
+            "confidence_method": "log + sigm",
+            "confidence_method_version": "v1",
+            "computed_at": "ISO-8601 timestamp | null"
+          },
+
+            {
+            "product_goal_id": "",
+            "product_id": "",
+            "goal_confidence_0_100": "41",
+            "goal_confidence": "0.42",
+            "goal_confidence_unbounded": "1.66",
+            "goal_reason_number": "1",
+            "confidence_method": "log + sigm",
+            "confidence_method_version": "v1",
+            "computed_at": "ISO-8601 timestamp | null"
+          },
+
+          {"and so on for each goal reason or lesser or even empty if absolutely no goals (this is unlikely)"},
+          {"goals will have values by default, so just leave goal_confidence_0_100=41 alsways and others in product_goals_dl too"}
+        ]
+    },
+
+    {
+      "product_rating_dl":
+        {
+          "product_rating_id": "",
+          "product_id": "",
+          "product_rating_0_100": "",
+          "rating_trust_w": null,
+          "rating_trust_sensitivity": "3",
+          "rating_trust_w_unbounded": null,
+          "rating_n": "",
+          "rating_n_ref": "20",
+          "rating_base_0_100": null
+        }
+    },
+
+    {
+      "product_safety_dl":
+        {
+          "product_safety_id": "",
+          "product_id": "",
+          "safety_score_0_100": "",
+          "safety_score_linrew": null,
+          "safety_score_linnorm": null,
+          "safety_count": ""
+        }
+    },
+
+    {
+      "product_trust_dl":
+        {
+          "product_trust_id": "",
+          "product_id": "",
+          "trust_score_0_100": "",
+          "stust_score_linrew": null,
+          "trust_score_linnorm": null,
+          "trust_count": ""
+        }
+    },
+
+    {
+      "product_values_dl":
+        {
+          "product_value_id": "",
+          "product_id": "",
+          "product_value_0_100": "",
+          "rating_trust_w": null,
+          "rating_trust_sensitivity": "3",
+          "rating_trust_w_unbounded": null,
+          "rating_n_ref": "20",
+          "rating_n": null,
+          "rating_base_0_100": null
+        }
+    }
+  ]
+}

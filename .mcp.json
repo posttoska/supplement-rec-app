@@ -1,0 +1,64 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"],
+      "env": {}
+    },
+    "playwright-02": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--isolated"],
+      "env": {}
+    },
+    "playwright-03": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--isolated"],
+      "env": {}
+    },
+    "playwright-04": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--isolated"],
+      "env": {}
+    },
+    "playwright-05": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--isolated"],
+      "env": {}
+    },
+    "playwright-06": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--isolated"],
+      "env": {}
+    },
+    "playwright-07": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--isolated"],
+      "env": {}
+    },
+    "playwright-08": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--isolated"],
+      "env": {}
+    },
+    "playwright-09": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--isolated"],
+      "env": {}
+    },
+    "playwright-10": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--isolated"],
+      "env": {}
+    }
+  }
+}

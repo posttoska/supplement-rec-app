@@ -1,0 +1,8 @@
+- generic [ref=e2]:
+  - img [ref=e3]
+  - paragraph [ref=e5]: The page you’re looking for couldn’t be found.
+  - paragraph [ref=e6]:
+    - text: Check the web address and try again, or go to the
+    - link "home page" [ref=e7] [cursor=pointer]:
+      - /url: https://www.shopify.com
+    - text: .

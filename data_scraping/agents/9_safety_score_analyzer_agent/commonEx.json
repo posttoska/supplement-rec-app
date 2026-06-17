@@ -1,0 +1,408 @@
+{ 
+  "example_data_rules": [
+    {
+      "products.json (should be only one)": 
+        {
+          "product_id": "integer",
+          "brand_id": "integer",
+          "product_name": "string",
+          "product_url": "string",
+          "category_primary_flag": "vitamins | minerals | probiotics | protein | collagen | herbals | enzymes | multivitamins | omega | mushrooms | other | null",
+          "category_sub_flag": "vitamin_d | vitamin_c | magnesium | zinc | iron | womens_probiotics | mens_probiotics | general_probiotics | digestive_enzymes | protein_powder | collagen_peptides | sleep_support | immune_support | joint_support | cognition_support | energy_support | multivitamin_general | other | null",
+          "form_flag": "capsules | tablets | powder | liquid | gummy | other | null",
+          "min_age_years": "integer | null",
+          "max_age_years": "integer | null",
+          "created_at": "now()",
+          "updated_at": "now()"
+        }
+    },
+
+    {
+      "product_brand.json (should be only one)":
+        {
+          "brand_id": "integer",
+          "brand_name": "string",
+          "parent_brand": "string | null",
+          "brand_score_0_100": "integer | null",
+          "headquarters": "string | null",
+          "year_founded": "integer | null",
+          "website": "string",
+          "phone": "string | null",
+          "email": "string | null",
+          "product_categories": "string | null",
+          "distribution_channels": "string | null",
+          "key_brands": "string | null",
+          "annual_revenue": "string | null",
+          "annual_revenue_year": "integer | null",
+          "employees_estimate_min": "integer | null",
+          "employees_estimate_max": "integer | null",
+          "description": "string | null",
+          "rating_map_method": "string | null",
+          "rating_map_version": "string | null",
+          "collected_at": "ISO-8601 timestamp | null"
+        }
+    },
+
+    {
+      "product_age_restriction_snippets.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "age_restriction_flag": "adults_only | healthy_adults_only | not_intended_for_children | age_restriction_embedded_in_directions | other | null",
+          "age_restriction_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_allergens.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "allergen_name": "soy | wheat | gluten | milk | dairy | egg | fish | shellfish | tree_nut | peanuts | sesame | corn | yeast | anchovy | sardine | mackerel | other | null",
+          "allergen_presence_flag": "present | absent | null",
+          "allergen_snippet_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_availability.json (should be only one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "availability_status": "in_stock | low_stock | out_of_stock | limited_stock | in_store_purchase_only | pickup_only | shipping_only | same_day_delivery_only | online_only | unavailable_online | check_store_availability | backorder | preorder | discontinued | temporarily_unavailable | other | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_certification.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "is_fda_certificate": "boolean | null",
+          "certification_name": "usp_verified | nsf_certified | ifos | gmp_certified | intertek_gmp_certified | fda_regulated_facility | third_party_tested | purity_tested | purity_guaranteed | potency_tested | identity_tested | contaminant_tested | heavy_metals_tested | non_gmo | non_gmo_project_verified | igen_non_gmo_tested | gluten_free_certified | nsf_certified_gluten_free | vegan_certified | vegetarian_certified | vegan_vegetarian | halal_certified | kosher_certified | organic_certified | friend_of_the_sea | sustainably_sourced | recyclable_packaging | reduced_plastic | b_corporation_certified | allergen_free_certified | general_wellness | other | null",
+          "certification_snippet": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_claims.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "claim_flag": "nutrient_amount_per_serving | antioxidant_support | heart_health | vascular_health | blood_pressure_support | statin_support | energy_metabolism | nerve_support | muscle_support | muscle_relaxation | post_workout_recovery | bone_health | teeth_health | joint_health | cognition_support | immune_support | digestive_support | vaginal_health | womens_health | breast_health | prostate_health | probiotic_support | enzyme_support | prebiotic_support | probiotic_strain_count | probiotic_cfu_count | enhanced_absorption | water_fat_soluble | highly_absorbable_form | fast_digesting | protein_quality | protein_primary_source | protein_goal_support | muscle_building | bcaa_content | easy_mixing | easy_to_swallow | flavor_palatable | shelf_stable | no_refrigeration_required | wild_caught | sustainably_sourced | lab_tested_quality | cardiologist_recommended | doctor_recommended | whole_food_based | raw_formula | additive_free | vegetarian_capsule | gluten_free | banned_substance_tested | quantity_claim | general_wellness | other | null",
+          "claim_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_contraindications.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "contraindication_flag": "pregnant | nursing | pregnant_nursing | medical_condition | kidney_disorder | liver_disorder | immune_disorder | autoimmune_condition | pre_surgery | allergy_sensitive | other | null" ,
+          "contraindication_status_flag": "restricted | allowed | partially_allowed_restricted | null",
+          "contraindication_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_dietary_flags.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "dietary_flag": "vegan | vegetarian | gluten_free | dairy_free | no_restrictions | other | null",
+          "dietary_status_flag": "restricted | allowed | partially_allowed_restricted | other | null",
+          "dietary_flag_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_evidence_reasons.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "product_evidence_id": "integer",
+          "evidence_reason_flag": "clinical | certificate | anecdotal_review | other | null",
+          "source_url": "string | null",
+          "text_snippet": "string | null",
+          "reason_score": "0.2 | 0.8 | 1.2 | null"
+        }
+    },
+
+    {
+      "product_evidences.json (should be only one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "evidence_best_level_flag": "string | null",
+          "evidence_count": "integer | null",
+          "clinical_evidences_count": "integer | null",
+          "cirtificate_evidences_count": "integer | null",
+          "anecdotal_evidences_count": "integer | null",
+          "evidence_method": "string | null",
+          "evidence_version": "string | null",
+          "collected_at": "ISO-8601 timestamp | null"
+        }
+    },
+
+    {
+      "product_goal_reasons.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "product_goal_id": "integer",
+          "goal_name": "string | null",
+          "reason_url": "string | null",
+          "reason_snippet": "string | null",
+          "reason_strength": "weak | solid | null",
+          "reason_score": "0.2 | 0.5 | null"
+        }
+    },
+
+    {
+      "product_goals.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+      {
+        "product_id": "integer",
+        "dataset_version": "integer",
+        "goal_flag": "energy | sleep | immune_support | cognition | joint_health | digestive_health | general_wellness |\tfatigue (secondary) | workout_performance (secondary) | daily_focus (secondary) | other | null",
+        "is_primary_goal": "boolean | null",
+        "goal_confidence_0_100": "integer | null"
+      }
+    },
+
+    {
+      "product_med_interactions.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "med_interaction_flag": "blood_thinners | blood_pressure_meds | diabetes_meds | antidepressants | other | null",
+          "med_interaction_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_population_restrictions.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "population_flag": "under_18 | adults_only | older_adults | pregnant | nursing | pregnant_nursing | medical_condition | not_intended_for_children | other | null",
+          "population_status_flag": "restricted | allowed | partially_allowed_restricted | other | null",
+          "population_restriction_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_pricing.json (should be only one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "price_amount": "double | null",
+          "currency": "string | null",
+          "price_unit_flag": "string | null",
+          "price_per_serving": "integer | null",
+          "collected_at": "ISO-8601 timestamp | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_rating.json (should be only one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "product_rating_0_100": "integer | null",
+          "rating_n": "integer | null",
+          "overall_rating_value": "integer | null",
+          "rating_max": "integer | null",
+          "rating_source": "string | null",
+          "rating_url": "string | null",
+          "rating_map_method": "string | null",
+          "rating_map_version": "string | null",
+          "collected_at": "ISO-8601 timestamp | null"
+        }
+    },
+
+    {
+      "product_safety.json (should be only one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "safety_count": "integer | null",
+          "safety_method": "string | null",
+          "safety_version": "string | null",
+          "collected_at": "ISO-8601 timestamp | null"
+        }
+    },
+
+    {
+      "product_safety_reasons.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "product_safety_id": "integer",
+          "safety_reason_flag": "not_intended_for_children | adults_only | pregnant_nursing_warning | medical_condition_warning | medication_warning | keep_out_of_reach_of_children | storage_instruction | allergen_notice | contains_allergen | high_dose_warning | consult_physician | usage_instruction | other | null",
+          "safety_status_flag": "restricted | allowed | partially_allowed_restricted | other | null",
+          "source_url": "string | null",
+          "text_snippet": "string | null",
+          "reason_score": "0.2 | 0.8 | 1.2 | null"
+        }
+    },
+
+    {
+      "product_safety_warnings.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "safety_warning_flag": "adults_only | healthy_adults_only | not_intended_for_children | pregnant_nursing_warning | medication_consult | medical_condition_consult | kidney_disease_warning | liver_problem_warning | gallbladder_warning | gallstones_bile_duct_warning | drug_nutrient_interaction_warning | prescription_drug_caution | blood_thinner_warning | statin_consult | usage_instruction | keep_out_of_reach_of_children | storage_cool_dry_place | storage_after_opening | keep_tightly_closed | seal_broken_warning | contains_allergen | allergen_cross_contamination | flavor_specific_allergen_check | manufactured_in_shared_allergen_facility | natural_color_variation | fda_disclaimer | disease_claim_disclaimer | other | null",
+          "safety_warning_status_flag": "restricted | allowed | partially_allowed_restricted | other | null",
+          "safety_warning_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_serving.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "servings_per_container": "integer | null",
+          "serving_size_text": "1_tablet | 2_tablets | 1_softgel | 2_softgels | 1_capsule | 2_capsules | 1_scoop | 2_scoops | about_1_scoop | 1_gummy | 2_gummies | 1_packet | 1_stick_pack | 1_tbsp | 1_tsp | 1_ml | 2_ml | other | null",
+          "suggested_use_text": "string | null",
+          "collected_at": "ISO-8601 timestamp | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_sex_restrictions.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "sex_restriction_flag": "women_only | men_only | other | null",
+          "sex_restriction_status_flag": "restricted | allowed | partially_allowed_restricted | other | null",
+          "sex_restriction_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_subscription.json (should be only one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "is_subscription_available": "boolean | null",
+          "subscription_price_amount": "double | null",
+          "subscription_price_currency": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_suggested_use.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "instruction_flag": "take_with_water | take_with_meal | take_with_food | take_without_food | take_with_or_without_food | once_daily | twice_daily | one_to_two_times_daily | tablet_dose | softgel_dose | capsule_dose | scoop_dose | mix_with_liquid | mix_until_dissolved | stir_shake_blend | post_workout_use | anytime_snack_use | capsule_may_be_opened | contents_may_be_added_to_water_or_juice | contents_can_be_taken_directly | as_directed_by_healthcare_practitioner | as_recommended_by_healthcare_professional | other | null",
+          "instruction_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_supplement_fact.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "ingredient_name": "calories | total_fat | saturated_fat | total_carbohydrate | protein | vitamin_d | vitamin_e | magnesium | coenzyme_q10 | omega_9_chlorella | fruit_vegetable_blend | probiotic_enzyme_blend | womens_probiotic_blend | lactobacillus_acidophilus | lactobacillus_plantarum | lactobacillus_casei | lactobacillus_paracasei | lactobacillus_bulgaricus | lactobacillus_brevis | lactobacillus_reuteri | lactobacillus_salivarius | lactobacillus_fermentum | lactobacillus_gasseri | lactobacillus_rhamnosus | total_lacto_cultures | bifidobacterium_lactis | bifidobacterium_bifidum | bifidobacterium_breve | bifidobacterium_infantis | bifidobacterium_longum | total_bifido_cultures | total_probiotic_cultures | prebiotic_fiber_blend | resistant_starch | naturally_occurring_bcaas | whey_protein_isolate | other | null",
+          "amount_value": "integer | null",
+          "amount_unit": "string | null",
+          "daily_value_percent": "double | null",
+          "source_line_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_tradeoffs.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "tradeoff_snippet": "string | null",
+          "tradeoff_type_flag": "price | availability | evidence | safety | convenience | formula | packaging | taste_swallowability | other | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_trust.json (should be only one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "trust_count": "integer | null",
+          "trust_method": "string | null",
+          "trust_version": "string | null",
+          "collected_at": "ISO-8601 timestamp | null"
+        }
+    },
+    
+    {
+      "product_trust_reasons.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "product_trust_id": "integer",
+          "trust_reason_flag": "review_volume_high | review_volume_low | verified_buyer_signal | recent_review_activity | repeat_purchase_signal | long_term_use_signal | doctor_recommendation | dietician_recommendation | brand_loyalty_signal | rating_distribution_signal | purchase_intent_signal | detailed_review_signal | consistency_across_reviews | other | null",
+          "trust_status_flag": "positive | negative | other | null",
+          "source_url": "string | null",
+          "text_snippet": "string | null",
+          "reason_score": "0.2 | 0.8 | 1.2 | null"
+        }
+    },
+
+    {
+      "product_value_snippets.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "value_flag": "one_time_price | sale_price | subscription_price | subscription_discount | bundle_price | bulk_discount | bulk_value | unit_count_price | price_per_serving | free_shipping | shipping_speed | competitor_price_advantage | retailer_price_advantage | value_rating | price_value_positive | price_quality_positive | dosage_value_positive | online_order_convenience | subscription_convenience | price_concern | expensive | other | null",
+          "value_status_flag": "positive | negative | other | null",
+          "value_snippet_text": "string | null",
+          "source_url": "string | null"
+        }
+    },
+
+    {
+      "product_values.json (should be only one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "product_rating_0_100": "integer | null",
+          "value_n": "integer | null",
+          "overall_value_value": "integer | null",
+          "value_max": "integer | null",
+          "value_source": "string | null",
+          "value_url": "string | null",
+          "value_map_method": "string | null",
+          "value_map_version": "string | null",
+          "collected_at": "ISO-8601 timestamp | null"
+        }
+    },
+
+    {
+      "product_warning.json (should be multiple and maxium available (but not extremely much) if possible or one)":
+        {
+          "product_id": "integer",
+          "dataset_version": "integer",
+          "warning_flag": "adults_only | not_intended_for_children | pregnant_nursing_consult | medication_consult | medical_condition_consult | kidney_disease_warning | drug_nutrient_interaction_warning | prescription_drug_caution | statin_consult | keep_out_of_reach_of_children | storage_cool_dry_place | storage_after_opening | keep_tightly_closed | seal_broken_warning | contains_allergen | allergen_cross_contamination | natural_color_variation | usage_instruction | healthy_adults_statement | fda_disclaimer | disease_claim_disclaimer | other | null",
+          "warning_status_flag": "restricted | allowed | partially_allowed_restricted | other | null",
+          "warning_text": "string | null",
+          "source_url": "string | null"
+        }
+    }
+  ]
+}

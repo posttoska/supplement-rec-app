@@ -1,0 +1,137 @@
+pseudocode instructions data layer scoring computation script for LLM:
+
+Inputs (explanation): "values straight from the product page";
+Constants (explanation): "constant values, that scoring system uses, they were found during testing and they are optimal for all cases, so we keep them unchanged";
+ComputedValues (explanation): "values that is used for computing step, they do go to the database for statistics, but it is redundand actually, so they just need to help compute value, like a temporary variable"; 
+FinalScores (explanation): "this is the value that is needed for scoring and will be essential number in database table, so this is the end and main product of the entire algotythm";
+
+notes: {
+    LOG10 -> means logarithm with base 10;
+    RatingScore and ValueScore are very related, this is almost the same, but except that value is not always present on the pages, however they often appear simultaneously on the page and we use both of these metrics;
+    SafetyScore and TrustScore are also very related and basically have same metrics;
+}
+
+1=>RatingScore: {
+
+    Inputs: {
+        overall_rating_value: "explanation: the actual value of rating, that is specified om the product page, must be exact value as written on the page, for example 4.3 stars -> 4.3 and so on",
+        rating_max: "explanation: basically represents the system of rating, so is that 5 star based, 10 star based and so on, usually all rating system on the pages is 5 star based, so it will be usually 5 and that it, but for some special cases it might be helpful",
+        rating_n: "explanation: the amount of people, who voted"
+    }
+
+    Constants: {
+        rating_n_ref : "explanation: this is the reference value, so it will be mathematically good final score if there will be more than 20 votes, and it will be bad final score if it is less than 20 scores",
+        rating_trust_sensitivity: "explanation: this value is about making rating final score more sensitive to people votes, so it was tested previously and we don't touch that"
+    }
+
+    ComputedValues: {
+       rating_base_0_100: "definition: <= INT((overall_rating_value / rating_max) * 100)",
+       rating_trust_w_unbounded: " <= (LOG10(rating_n + 1) /LOG10(rating_n_ref + 1)) * rating_trust_sensitivity",
+       rating_trust_w: " <= 1 / (1 + EXP^(-(rating_trust_w_unbounded - 2)) )"
+    }
+
+    FinalScores: {
+       product_rating_0_100: " <= rating_trust_w*rating_base_0_100"
+    }
+}
+
+
+2=>ValueScore: {
+
+    Inputs: {
+        overall_rating_value: "explanation: the actual value of value score, that is specified om the product page, must be exact value as written on the page, for example 4.3 stars -> 4.3 and so on",
+        rating_max: "explanation: basically represents the system of value score, so is that 5 star based, 10 star based and so on, usually all rating system on the pages is 5 star based, so it will be usually 5 and that it, but for some special cases it might be helpful",
+        rating_n: "explanation: the amount of people, who voted"
+    }
+
+    Constants: {
+        rating_n_ref : "explanation: this is the reference value, so it will be mathematically good final score if there will be more than 20 votes, and it will be bad final score if it is less than 20 scores <= 20",
+        rating_trust_sensitivity: "explanation: this value is about making rating final score more sensitive to people votes, so it was tested previously and we don't touch that <= 3"
+    }
+
+    ComputedValues: {
+       rating_base_0_100: "definition: <= INT((overall_rating_value / rating_max) * 100)",
+       rating_trust_w_unbounded: " <= (LOG10(rating_n + 1) /LOG10(rating_n_ref + 1)) * rating_trust_sensitivity",
+       rating_trust_w: " <= 1 / (1 + EXP^(-(rating_trust_w_unbounded - 2)) )"
+    }
+
+    FinalScores: {
+       product_rating_0_100: " <= rating_trust_w*rating_base_0_100"
+    }
+}
+
+
+3=>EvidenceScore: {
+
+    Inputs: {
+        ClinicalEvidencesSet: "definition: <= {possible_values : 1.2(best evidence), 0.8(good evidence), 0.2(weak evidence)}" -> (example_5_evidences: {1.2, 1.2, 0.8, 0.2, 1.2}),
+        CertificateEvidencesSet: "definition: <= {possible_values : 1.2(best evidence), 0.8(good evidence), 0.2(weak evidence)}" -> (example_5_evidences: {1.2, 1.2, 0.8, 0.2, 1.2}),
+        AnecdotalEvidencesSet: "definition: <= {possible_values : 1.2(best evidence), 0.8(good evidence), 0.2(weak evidence)}" -> (example_5_evidences: {1.2, 1.2, 0.8, 0.2, 1.2})
+    }
+
+    Constants: {
+        anecdotal_evidence_w: "explanation: weight for anecdotal evidence, so this is pretty weak evidence to be honest, so we put small weight <= 0.8",
+        certificate_evidence_w: "explanation: weight for certificate evidence, this is more solid evidence than just a comment (anecdotal) evidence, so it has larger weight <= 1.2",
+        clinical_evidence_w: "explanation: weight for clinical evidence, this is the best evidence we can have, so it has biggest weight <= 1.5"
+    }
+
+    ComputedValues: {
+        anecdotal_score_avg <= SUM(all_elements_of_AnecdotalEvidencesSet)/COUNT(all_elements_of_AnecdotalEvidencesSet),
+        certificate_score_avg <= SUM(all_elements_of_CertificateEvidencesSet)/COUNT(all_elements_of_CertificateEvidencesSet),
+        clinical_score_avg <= SUM(all_elements_of_ClinicalEvidencesSet)/COUNT(all_elements_of_ClinicalEvidencesSet),
+        anecdotal_score_unbounded: " <= anecdotal_evidence_w * anecdotal_score_avg * LOG10(1 + COUNT(all_elements_of_AnecdotalEvidencesSet))",
+        certificate_score_unbounded: " <= certificate_evidence_w * certificate_score_avg *LOG10(1 + COUNT(all_elements_of_CertificateEvidencesSet))",
+        clinical_score_unbounded: " <= clinical_evidence_w * clinical_score_avg *LOG10(1 + COUNT(all_elements_of_ClinicalEvidencesSet))"
+    }
+
+    FinalScores: {
+        anecdotal_score_0_100: " <= INT( ( (1 - EXP^(-anecdotal_score_unbounded)) / (1 + EXP^(-anecdotal_score_unbounded)) ) * 100 )",
+        certificate_score_0_100: " <= INT( ( (1 - EXP^(-certificate_score_unbounded)) / (1 + EXP^(-certificate_score_unbounded)) ) * 100 )",
+        clinical_score_0_100: " <= INT( ( (1 - EXP^(-clinical_score_unbounded)) / (1 + EXP^(-clinical_score_unbounded)) ) * 100 )",
+        evidence_score_0_100: " <= INT( SUM(anecdotal_score_0_100, certificate_score_0_100, clinical_score_0_100) / 3 )"
+    }
+}
+
+
+4=>SafetyScore: {
+
+    Inputs: {
+       SafetyReasonsSet: "definition: <= {possible_values : 1.2(best evidence), 0.8(good evidence), 0.2(weak evidence)}" -> (example_5_evidences: {1.2, 1.2, 0.8, 0.2, 1.2})
+    }
+
+    Constants: {
+        none;
+    }
+
+    ComputedValues: {
+        safety_count: " <= COUNT(all_elements_of_SafetyReasonsSet)",
+        safety_score_linnorm: " <= SUM(all_elements_of_TrustReasonsSet) / safety_count",
+        safety_score_linrew: " <= safety_score_linnorm * LOG10(safety_count + 2)"
+    }
+
+    FinalScores: {
+       safety_trust_0_100: " <= INT( (1 / ( 1 + EXP^(-(safety_score_linrew - 2)) )) * 100 )"
+    }
+}
+
+
+5=>TrustScore: {
+
+    Inputs: {
+       TrustReasonsSet: "definition: <= {possible_values : 1.2(best evidence), 0.8(good evidence), 0.2(weak evidence)}" -> (example_5_evidences: {1.2, 1.2, 0.8, 0.2, 1.2})
+    }
+
+    Constants: {
+        none;
+    }
+
+    ComputedValues: {
+        trust_count: " <= COUNT(all_elements_of_TrustReasonsSet)",
+        trust_score_linnorm: " <= SUM(all_elements_of_TrustReasonsSet) / trust_count",
+        trust_score_linrew: " <= trust_score_linnorm * LOG10(trust_count + 2)"
+    }
+
+    FinalScores: {
+       trust_score_0_100: " <= INT( (1 / ( 1 + EXP^(-(safety_score_linrew - 2)) )) * 100 )"
+    }
+}
